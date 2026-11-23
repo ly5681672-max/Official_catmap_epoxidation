@@ -1,155 +1,140 @@
 surface_name	site_name	species_name	formation_energy	frequencies	reference
-None	gas	C6H12	0.0	None	[]	[]	Input File Tutorial.
-None	gas	C6H12O	-2.089	None	[]	[]	Input File Tutorial.
-None	gas	H2O	0.0	None	[]	[]	Input File Tutorial.
-None	gas	H2O2	0.0	None	[]	[]	Input File Tutorial.
-ti	111	C6H12	-0.099	None	[]	[]	Input File Tutorial.
-ti	111	C6H12O	-2.38	None	[]	[]	Input File Tutorial.
-ti	111	H2O	0.189	None	[]	[]	Input File Tutorial.
-ti	111	Ha	4.465	None	[]	[]	Input File Tutorial.
-ti	111	Hb	-0.441	None	[]	[]	Input File Tutorial.
-ti	111	Hb-O	0.952	None	[]	[]	Input File Tutorial.
-ti	111	O	1.47	None	[]	[]	Input File Tutorial.
-ti	111	OH	1.042	None	[]	[]	Input File Tutorial.
-ti	111	OOH	-0.407	None	[]	[]	Input File Tutorial.
-ti	111	OOH-C6H12	-1.717	None	[]	[]	Input File Tutorial.
-tico	111	C6H12	-0.131	None	[]	[]	Input File Tutorial.
-tico	111	C6H12O	-1.373	None	[]	[]	Input File Tutorial.
-tico	111	H2O	1.052	None	[]	[]	Input File Tutorial.
-tico	111	Ha	1.912	None	[]	[]	Input File Tutorial.
-tico	111	Hb	1.871	None	[]	[]	Input File Tutorial.
-tico	111	Hb-O	1.935	None	[]	[]	Input File Tutorial.
-tico	111	O	1.527	None	[]	[]	Input File Tutorial.
-tico	111	OH	1.337	None	[]	[]	Input File Tutorial.
-tico	111	OOH	0.355	None	[]	[]	Input File Tutorial.
-tico	111	OOH-C6H12	-0.991	None	[]	[]	Input File Tutorial.
-ticr	111	C6H12	-0.169	None	[]	[]	Input File Tutorial.
-ticr	111	C6H12O	-2.291	None	[]	[]	Input File Tutorial.
-ticr	111	H2O	-0.198	None	[]	[]	Input File Tutorial.
-ticr	111	Ha	2.068	None	[]	[]	Input File Tutorial.
-ticr	111	Hb	2.744	None	[]	[]	Input File Tutorial.
-ticr	111	Hb-O	-2.989	None	[]	[]	Input File Tutorial.
-ticr	111	O	-1.556	None	[]	[]	Input File Tutorial.
-ticr	111	OH	-1.249	None	[]	[]	Input File Tutorial.
-ticr	111	OOH	-1.481	None	[]	[]	Input File Tutorial.
-ticr	111	OOH-C6H12	-1.519	None	[]	[]	Input File Tutorial.
-tife	111	C6H12	-0.148	None	[]	[]	Input File Tutorial.
-tife	111	C6H12O	-2.311	None	[]	[]	Input File Tutorial.
-tife	111	H2O	0.13	None	[]	[]	Input File Tutorial.
-tife	111	Ha	2.14	None	[]	[]	Input File Tutorial.
-tife	111	Hb	1.087	None	[]	[]	Input File Tutorial.
-tife	111	Hb-O	0.416	None	[]	[]	Input File Tutorial.
-tife	111	O	0.217	None	[]	[]	Input File Tutorial.
-tife	111	OH	-0.195	None	[]	[]	Input File Tutorial.
-tife	111	OOH	0.336	None	[]	[]	Input File Tutorial.
-tife	111	OOH-C6H12	-1.215	None	[]	[]	Input File Tutorial.
-tihf	111	C6H12	-0.087	None	[]	[]	Input File Tutorial.
-tihf	111	C6H12O	-2.374	None	[]	[]	Input File Tutorial.
-tihf	111	H2O	-0.115	None	[]	[]	Input File Tutorial.
-tihf	111	Ha	3.143	None	[]	[]	Input File Tutorial.
-tihf	111	Hb	4.517	None	[]	[]	Input File Tutorial.
-tihf	111	Hb-O	1.964	None	[]	[]	Input File Tutorial.
-tihf	111	O	-0.117	None	[]	[]	Input File Tutorial.
-tihf	111	OH	0.422	None	[]	[]	Input File Tutorial.
-tihf	111	OOH	-0.678	None	[]	[]	Input File Tutorial.
-tihf	111	OOH-C6H12	-2.252	None	[]	[]	Input File Tutorial.
-timn	111	C6H12	-0.119	None	[]	[]	Input File Tutorial.
-timn	111	C6H12O	-2.275	None	[]	[]	Input File Tutorial.
-timn	111	H2O	-0.05	None	[]	[]	Input File Tutorial.
-timn	111	Ha	1.826	None	[]	[]	Input File Tutorial.
-timn	111	Hb	1.771	None	[]	[]	Input File Tutorial.
-timn	111	Hb-O	0.782	None	[]	[]	Input File Tutorial.
-timn	111	O	-0.156	None	[]	[]	Input File Tutorial.
-timn	111	OH	-0.588	None	[]	[]	Input File Tutorial.
-timn	111	OOH	-0.976	None	[]	[]	Input File Tutorial.
-timn	111	OOH-C6H12	-0.895	None	[]	[]	Input File Tutorial.
-timo	111	C6H12	-0.146	None	[]	[]	Input File Tutorial.
-timo	111	C6H12O	-2.572	None	[]	[]	Input File Tutorial.
-timo	111	H2O	-0.271	None	[]	[]	Input File Tutorial.
-timo	111	Ha	2.228	None	[]	[]	Input File Tutorial.
-timo	111	Hb	2.799	None	[]	[]	Input File Tutorial.
-timo	111	Hb-O	-2.053	None	[]	[]	Input File Tutorial.
-timo	111	O	-3.6	None	[]	[]	Input File Tutorial.
-timo	111	OH	-2.156	None	[]	[]	Input File Tutorial.
-timo	111	OOH	-1.844	None	[]	[]	Input File Tutorial.
-timo	111	OOH-C6H12	-2.338	None	[]	[]	Input File Tutorial.
-tinb	111	C6H12	13.197	None	[]	[]	Input File Tutorial.
-tinb	111	C6H12O	-2.608	None	[]	[]	Input File Tutorial.
-tinb	111	H2O	-0.309	None	[]	[]	Input File Tutorial.
-tinb	111	Ha	2.61	None	[]	[]	Input File Tutorial.
-tinb	111	Hb	3.916	None	[]	[]	Input File Tutorial.
-tinb	111	Hb-O	-0.385	None	[]	[]	Input File Tutorial.
-tinb	111	O	-2.1	None	[]	[]	Input File Tutorial.
-tinb	111	OH	-2.597	None	[]	[]	Input File Tutorial.
-tinb	111	OOH	-2.788	None	[]	[]	Input File Tutorial.
-tinb	111	OOH-C6H12	-5.054	None	[]	[]	Input File Tutorial.
-tini	111	C6H12	-0.158	None	[]	[]	Input File Tutorial.
-tini	111	C6H12O	-2.365	None	[]	[]	Input File Tutorial.
-tini	111	H2O	-0.404	None	[]	[]	Input File Tutorial.
-tini	111	Ha	0.213	None	[]	[]	Input File Tutorial.
-tini	111	Hb	0.371	None	[]	[]	Input File Tutorial.
-tini	111	Hb-O	0.136	None	[]	[]	Input File Tutorial.
-tini	111	O	0.06	None	[]	[]	Input File Tutorial.
-tini	111	OH	-0.48	None	[]	[]	Input File Tutorial.
-tini	111	OOH	-1.025	None	[]	[]	Input File Tutorial.
-tini	111	OOH-C6H12	-12.22	None	[]	[]	Input File Tutorial.
-titi	111	C6H12	-0.186	None	[]	[]	Input File Tutorial.
-titi	111	C6H12O	-2.573	None	[]	[]	Input File Tutorial.
-titi	111	H2O	-0.952	None	[]	[]	Input File Tutorial.
-titi	111	Ha	2.279	None	[]	[]	Input File Tutorial.
-titi	111	Hb	2.524	None	[]	[]	Input File Tutorial.
-titi	111	Hb-O	0.42	None	[]	[]	Input File Tutorial.
-titi	111	O	0.011	None	[]	[]	Input File Tutorial.
-titi	111	OH	-0.28	None	[]	[]	Input File Tutorial.
-titi	111	OOH	-0.846	None	[]	[]	Input File Tutorial.
-titi	111	OOH-C6H12	-2.415	None	[]	[]	Input File Tutorial.
-tiv	111	C6H12	-0.096	None	[]	[]	Input File Tutorial.
-tiv	111	C6H12O	-2.289	None	[]	[]	Input File Tutorial.
-tiv	111	H2O	0.05	None	[]	[]	Input File Tutorial.
-tiv	111	Ha	2.82	None	[]	[]	Input File Tutorial.
-tiv	111	Hb	3.23	None	[]	[]	Input File Tutorial.
-tiv	111	Hb-O	-0.794	None	[]	[]	Input File Tutorial.
-tiv	111	O	-0.918	None	[]	[]	Input File Tutorial.
-tiv	111	OH	-1.229	None	[]	[]	Input File Tutorial.
-tiv	111	OOH	-1.609	None	[]	[]	Input File Tutorial.
-tiv	111	OOH-C6H12	-1.602	None	[]	[]	Input File Tutorial.
-tiw	111	C6H12	-4.078	None	[]	[]	Input File Tutorial.
-tiw	111	C6H12O	-2.534	None	[]	[]	Input File Tutorial.
-tiw	111	H2O	-0.263	None	[]	[]	Input File Tutorial.
-tiw	111	Ha	2.841	None	[]	[]	Input File Tutorial.
-tiw	111	Hb	3.813	None	[]	[]	Input File Tutorial.
-tiw	111	Hb-O	-0.328	None	[]	[]	Input File Tutorial.
-tiw	111	O	-3.769	None	[]	[]	Input File Tutorial.
-tiw	111	OH	-1.996	None	[]	[]	Input File Tutorial.
-tiw	111	OOH	-2.16	None	[]	[]	Input File Tutorial.
-tiw	111	OOH-C6H12	-4.066	None	[]	[]	Input File Tutorial.
-tizr	111	C6H12	-0.183	None	[]	[]	Input File Tutorial.
-tizr	111	C6H12O	-2.536	None	[]	[]	Input File Tutorial.
-tizr	111	H2O	-0.121	None	[]	[]	Input File Tutorial.
-tizr	111	Ha	3.038	None	[]	[]	Input File Tutorial.
-tizr	111	Hb	4.324	None	[]	[]	Input File Tutorial.
-tizr	111	Hb-O	-1.522	None	[]	[]	Input File Tutorial.
-tizr	111	O	1.286	None	[]	[]	Input File Tutorial.
-tizr	111	OH	0.47	None	[]	[]	Input File Tutorial.
-tizr	111	OOH	-0.683	None	[]	[]	Input File Tutorial.
-tizr	111	OOH-C6H12	-2.194	None	[]	[]	Input File Tutorial.
-tire	111	C6H12	-0.118	None	[]	[]	Input File Tutorial.
-tire	111	C6H12O	-2.333	None	[]	[]	Input File Tutorial.
-tire	111	H2O	-0.153	None	[]	[]	Input File Tutorial.
-tire	111	Ha	2.475	None	[]	[]	Input File Tutorial.
-tire	111	Hb	3.155	None	[]	[]	Input File Tutorial.
-tire	111	Hb-O	-2.04	None	[]	[]	Input File Tutorial.
-tire	111	O	-2.902	None	[]	[]	Input File Tutorial.
-tire	111	OH	-0.167	None	[]	[]	Input File Tutorial.
-tire	111	OOH	-1.976	None	[]	[]	Input File Tutorial.
-tire	111	OOH-C6H12	-4.608	None	[]	[]	Input File Tutorial.
-tita	111	C6H12	-0.111	None	[]	[]	Input File Tutorial.
-tita	111	C6H12O	-2.38	None	[]	[]	Input File Tutorial.
-tita	111	H2O	-0.329	None	[]	[]	Input File Tutorial.
-tita	111	Ha	2.571	None	[]	[]	Input File Tutorial.
-tita	111	Hb	4.037	None	[]	[]	Input File Tutorial.
-tita	111	Hb-O	-0.392	None	[]	[]	Input File Tutorial.
-tita	111	O	-2.378	None	[]	[]	Input File Tutorial.
-tita	111	OH	-2.903	None	[]	[]	Input File Tutorial.
-tita	111	OOH	-3.044	None	[]	[]	Input File Tutorial.
-tita	111	OOH-C6H12	-5.392	None	[]	[]	Input File Tutorial.
+None	gas	C6H12	0.0	[]	Input File Tutorial.
+None	gas	C6H12O	-2.089	[]	Input File Tutorial.
+None	gas	H2O	0.0	[]	Input File Tutorial.
+None	gas	H2O2	0.0	[]	Input File Tutorial.
+ti	111	C6H12	-0.099	[]	Input File Tutorial.
+ti	111	C6H12OHaOHb	-1.887	[]	Input File Tutorial.
+ti	111	H2O	0.188	[]	Input File Tutorial.
+ti	111	Ha	4.465	[]	Input File Tutorial.
+ti	111	HaO-Hb	0.571	[]	Input File Tutorial.
+ti	111	HaOHb	0.293	[]	Input File Tutorial.
+ti	111	HaOOH	0.64	[]	Input File Tutorial.
+ti	111	HaOOH-C6H12	0.742	[]	Input File Tutorial.
+ti	111	OH	1.041	[]	Input File Tutorial.
+tico	111	C6H12	-1.008	[]	Input File Tutorial.
+tico	111	C6H12OHaOHb	-1.644	[]	Input File Tutorial.
+tico	111	H2O	0.174	[]	Input File Tutorial.
+tico	111	Ha	1.034	[]	Input File Tutorial.
+tico	111	HaO-Hb	1.482	[]	Input File Tutorial.
+tico	111	HaOHb	0.775	[]	Input File Tutorial.
+tico	111	HaOOH	0.207	[]	Input File Tutorial.
+tico	111	HaOOH-C6H12	-0.848	[]	Input File Tutorial.
+tico	111	OH	0.459	[]	Input File Tutorial.
+ticr	111	C6H12	-0.168	[]	Input File Tutorial.
+ticr	111	C6H12OHaOHb	-2.211	[]	Input File Tutorial.
+ticr	111	H2O	-0.198	[]	Input File Tutorial.
+ticr	111	Ha	2.068	[]	Input File Tutorial.
+ticr	111	HaO-Hb	1.455	[]	Input File Tutorial.
+ticr	111	HaOHb	1.649	[]	Input File Tutorial.
+ticr	111	HaOOH	0.043	[]	Input File Tutorial.
+ticr	111	HaOOH-C6H12	0.568	[]	Input File Tutorial.
+ticr	111	OH	-1.249	[]	Input File Tutorial.
+tife	111	C6H12	-1.213	[]	Input File Tutorial.
+tife	111	C6H12OHaOHb	-3.648	[]	Input File Tutorial.
+tife	111	H2O	-0.935	[]	Input File Tutorial.
+tife	111	Ha	1.075	[]	Input File Tutorial.
+tife	111	HaO-Hb	-0.307	[]	Input File Tutorial.
+tife	111	HaOHb	-0.48	[]	Input File Tutorial.
+tife	111	HaOOH	-0.218	[]	Input File Tutorial.
+tife	111	HaOOH-C6H12	-1.309	[]	Input File Tutorial.
+tife	111	OH	-1.26	[]	Input File Tutorial.
+tihf	111	C6H12	-0.087	[]	Input File Tutorial.
+tihf	111	C6H12OHaOHb	-2.226	[]	Input File Tutorial.
+tihf	111	H2O	-0.115	[]	Input File Tutorial.
+tihf	111	Ha	3.143	[]	Input File Tutorial.
+tihf	111	HaO-Hb	2.734	[]	Input File Tutorial.
+tihf	111	HaOHb	2.51	[]	Input File Tutorial.
+tihf	111	HaOOH	0.141	[]	Input File Tutorial.
+tihf	111	HaOOH-C6H12	0.418	[]	Input File Tutorial.
+tihf	111	OH	0.422	[]	Input File Tutorial.
+timn	111	C6H12	-0.119	[]	Input File Tutorial.
+timn	111	C6H12OHaOHb	-2.31	[]	Input File Tutorial.
+timn	111	H2O	-0.05	[]	Input File Tutorial.
+timn	111	Ha	1.826	[]	Input File Tutorial.
+timn	111	HaO-Hb	1.599	[]	Input File Tutorial.
+timn	111	HaOHb	1.41	[]	Input File Tutorial.
+timn	111	HaOOH	-0.226	[]	Input File Tutorial.
+timn	111	HaOOH-C6H12	0.176	[]	Input File Tutorial.
+timn	111	OH	-0.588	[]	Input File Tutorial.
+timo	111	C6H12	-0.094	[]	Input File Tutorial.
+timo	111	C6H12OHaOHb	-2.091	[]	Input File Tutorial.
+timo	111	H2O	-0.219	[]	Input File Tutorial.
+timo	111	Ha	2.28	[]	Input File Tutorial.
+timo	111	HaO-Hb	1.76	[]	Input File Tutorial.
+timo	111	HaOHb	1.773	[]	Input File Tutorial.
+timo	111	HaOOH	0.125	[]	Input File Tutorial.
+timo	111	HaOOH-C6H12	0.29	[]	Input File Tutorial.
+timo	111	OH	-2.105	[]	Input File Tutorial.
+tinb	111	C6H12	-0.313	[]	Input File Tutorial.
+tinb	111	C6H12OHaOHb	-2.432	[]	Input File Tutorial.
+tinb	111	H2O	-0.465	[]	Input File Tutorial.
+tinb	111	Ha	2.455	[]	Input File Tutorial.
+tinb	111	HaO-Hb	1.853	[]	Input File Tutorial.
+tinb	111	HaOHb	1.825	[]	Input File Tutorial.
+tinb	111	HaOOH	-0.077	[]	Input File Tutorial.
+tinb	111	HaOOH-C6H12	-1.173	[]	Input File Tutorial.
+tinb	111	OH	-2.752	[]	Input File Tutorial.
+tini	111	C6H12	-0.043	[]	Input File Tutorial.
+tini	111	C6H12OHaOHb	-2.798	[]	Input File Tutorial.
+tini	111	H2O	-0.289	[]	Input File Tutorial.
+tini	111	Ha	0.328	[]	Input File Tutorial.
+tini	111	HaO-Hb	0.28	[]	Input File Tutorial.
+tini	111	HaOHb	0.247	[]	Input File Tutorial.
+tini	111	HaOOH	-0.782	[]	Input File Tutorial.
+tini	111	HaOOH-C6H12	-0.36	[]	Input File Tutorial.
+tini	111	OH	-0.365	[]	Input File Tutorial.
+tire	111	C6H12	-0.123	[]	Input File Tutorial.
+tire	111	C6H12OHaOHb	-2.12	[]	Input File Tutorial.
+tire	111	H2O	-0.158	[]	Input File Tutorial.
+tire	111	Ha	2.47	[]	Input File Tutorial.
+tire	111	HaO-Hb	1.437	[]	Input File Tutorial.
+tire	111	HaOHb	1.22	[]	Input File Tutorial.
+tire	111	HaOOH	-0.407	[]	Input File Tutorial.
+tire	111	HaOOH-C6H12	0.252	[]	Input File Tutorial.
+tire	111	OH	-0.172	[]	Input File Tutorial.
+tita	111	C6H12	-0.24	[]	Input File Tutorial.
+tita	111	C6H12OHaOHb	-2.651	[]	Input File Tutorial.
+tita	111	H2O	-0.458	[]	Input File Tutorial.
+tita	111	Ha	2.442	[]	Input File Tutorial.
+tita	111	HaO-Hb	1.832	[]	Input File Tutorial.
+tita	111	HaOHb	1.816	[]	Input File Tutorial.
+tita	111	HaOOH	-0.254	[]	Input File Tutorial.
+tita	111	HaOOH-C6H12	-1.373	[]	Input File Tutorial.
+tita	111	OH	-3.032	[]	Input File Tutorial.
+titi	111	C6H12	-0.186	[]	Input File Tutorial.
+titi	111	C6H12OHaOHb	-2.55	[]	Input File Tutorial.
+titi	111	H2O	-0.952	[]	Input File Tutorial.
+titi	111	Ha	2.279	[]	Input File Tutorial.
+titi	111	HaO-Hb	1.007	[]	Input File Tutorial.
+titi	111	HaOHb	0.85	[]	Input File Tutorial.
+titi	111	HaOOH	-0.146	[]	Input File Tutorial.
+titi	111	HaOOH-C6H12	0.157	[]	Input File Tutorial.
+titi	111	OH	-0.28	[]	Input File Tutorial.
+tiv	111	C6H12	-0.101	[]	Input File Tutorial.
+tiv	111	C6H12OHaOHb	-1.749	[]	Input File Tutorial.
+tiv	111	H2O	0.044	[]	Input File Tutorial.
+tiv	111	Ha	2.815	[]	Input File Tutorial.
+tiv	111	HaO-Hb	2.164	[]	Input File Tutorial.
+tiv	111	HaOHb	2.189	[]	Input File Tutorial.
+tiv	111	HaOOH	0.504	[]	Input File Tutorial.
+tiv	111	HaOOH-C6H12	0.596	[]	Input File Tutorial.
+tiv	111	OH	-1.234	[]	Input File Tutorial.
+tiw	111	C6H12	-4.078	[]	Input File Tutorial.
+tiw	111	C6H12OHaOHb	-2.283	[]	Input File Tutorial.
+tiw	111	H2O	-0.263	[]	Input File Tutorial.
+tiw	111	Ha	2.841	[]	Input File Tutorial.
+tiw	111	HaO-Hb	1.748	[]	Input File Tutorial.
+tiw	111	HaOHb	1.639	[]	Input File Tutorial.
+tiw	111	HaOOH	0.29	[]	Input File Tutorial.
+tiw	111	HaOOH-C6H12	-0.174	[]	Input File Tutorial.
+tiw	111	OH	-1.996	[]	Input File Tutorial.
+tizr	111	C6H12	-0.183	[]	Input File Tutorial.
+tizr	111	C6H12OHaOHb	-2.166	[]	Input File Tutorial.
+tizr	111	H2O	-0.121	[]	Input File Tutorial.
+tizr	111	Ha	3.038	[]	Input File Tutorial.
+tizr	111	HaO-Hb	-2.527	[]	Input File Tutorial.
+tizr	111	HaOHb	-2.589	[]	Input File Tutorial.
+tizr	111	HaOOH	0.164	[]	Input File Tutorial.
+tizr	111	HaOOH-C6H12	0.464	[]	Input File Tutorial.
+tizr	111	OH	0.469	[]	Input File Tutorial.

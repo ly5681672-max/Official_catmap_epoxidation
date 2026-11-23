@@ -12,35 +12,30 @@ abinitio_energies = {
     'H2O_gas': -14.204457,
 
     # ========== 吸附物种 ==========
-    'Ha_111':     -880.276037,
-    'Hb_111':     -878.8100345,
-    'OOH_111':    -893.7256815,
-    'C6H12_111':  -972.8458475,
-    'C6H12O_111': -979.032324,
-    'O_111':      -883.9992365,
-    'OH_111':     -889.6677455,
-    'H2O_111':    -892.2370175,
+    'H2O2_111':  -891.610975,
+    'Ha_111':    -874.30923,
+    'Hb_111':    -879.2156865,
+    'OOH_111':   -887.017207,
+    'C6H12_111': -968.7609275,
+    'C6H12O_111':-974.959544,
+    'O_111':     -876.0788065,
+    'OH_111':    -881.650587,
+    'H2O_111':   -887.646684,
 
     # ========== 过渡态 ==========
-    'OOH-C6H12_111': -991.105605,
-    'Hb-O_111':      -887.1563535,
+    'OOH-C6H12_111': -983.35808,
+    'Hb-O_111': -881.739798,
 
     # ========== 裸板 ==========
-    'slab_111': -877.7033805,
+    'slab_111': -873.6310625,
 }
 # 预计算原子参考能，单位：eV
-# ref_dict = {
-#     'O': -4.37,
-#     'C': -9.28,
-#     'H': -1.11,
-#     '111': abinitio_energies['slab_111'],
-# }
-#该方法原子参考能对线性关系描述更合理
-ref_dict = {}
-ref_dict['O'] = abinitio_energies['H2O2_gas']-abinitio_energies['H2O_gas']
-ref_dict['H'] = 0.5*(abinitio_energies['H2O_gas'] - ref_dict['O'])
-ref_dict['C'] = 1/6*(abinitio_energies['C6H12_gas'] - 12*ref_dict['H'])
-ref_dict['111'] = abinitio_energies['slab_111']
+ref_dict = {
+    'O': -4.37,
+    'C': -9.28,
+    'H': -1.11,
+    '111': abinitio_energies['slab_111'],
+}
 
 # 特殊物种名称 -> 实际化学组成。
 # Ha/Hb 表示不同吸附位置上的 H，不是化学元素 Ha/Hb。
@@ -101,12 +96,15 @@ frequency_dict = {
     'C6H12_gas': [],
     'C6H12O_gas': [],
     'H2O_gas': [],
+    'H2O2_111': [],
     'Ha_111': [],
     'Hb_111': [],
     'OOH_111': [],
+    'C6H12_111': [],
     'C6H12O_111': [],
     'O_111': [],
     'OH_111': [],
+    'H2O_111': [],
     'OOH-C6H12_111': [],
     'Hb-O_111': [],
     'slab_111': [],
@@ -136,7 +134,7 @@ def make_input_file(file_name, energy_dict, frequencies):
             continue
 
         frequency = frequencies.get(key, [])
-        surface = None if site == 'gas' else 'tita'
+        surface = None if site == 'gas' else 'ti'
         outline = [surface, site, name, energy, frequency, 'Input File Tutorial.']
         lines.append('\t'.join(str(value) for value in outline))
 
@@ -182,7 +180,7 @@ def make_csv_file(file_name, energy_dict, frequencies):
             ) if freq_list else ''
 
             writer.writerow({
-                'surface_name': None if site == 'gas' else 'tita',
+                'surface_name': None if site == 'gas' else 'ti',
                 'site_name': site,
                 'species_name': name,
                 'formation_energy': energy,
@@ -204,8 +202,8 @@ def assert_safe_output(paths):
 
 
 # 生成输出文件
-txt_file_name = 'tita_energies.txt'
-csv_file_name = 'tita_energies.csv'
+txt_file_name = 'ti_energies.txt'
+csv_file_name = 'ti_energies.csv'
 assert_safe_output([txt_file_name, csv_file_name])
 make_input_file(txt_file_name, formation_energies, frequency_dict)
 make_csv_file(csv_file_name, formation_energies, frequency_dict)
@@ -216,20 +214,20 @@ try:
     from catmap.parsers import TableParser
 
     rxm = ReactionModel()
-    rxm.surface_names = ['tita']
+    rxm.surface_names = ['ti']
 
     # CatMAP 内部物种 key 必须带 site 后缀。
     # 输入表中的 species_name 仍保持 H2O2/Ha/Hb/...，TableParser 会根据 site_name=111
     # 将这些名称匹配到 *_s 物种。
     rxm.adsorbate_names = (
-         'Ha_s', 'Hb_s', 'OOH_s',
-        'C6H12O_s', 'O_s', 'OH_s',
+        'H2O2_s', 'Ha_s', 'Hb_s', 'OOH_s',
+        'C6H12_s', 'C6H12O_s', 'O_s', 'OH_s', 'H2O_s'
     )
     rxm.transition_state_names = ('OOH-C6H12_s', 'Hb-O_s')
     rxm.gas_names = ('H2O2_g', 'C6H12_g', 'C6H12O_g', 'H2O_g')
     rxm.site_names = ('s',)
 
-    # Ha/Hb/Hb-O 不是标准化学式，必须在于模型一致的 *_s key 上显式指定组成。
+    # Ha/Hb/Hb-O 不是标准化学式，必须在与模型一致的 *_s key 上显式指定组成。
     rxm.species_definitions = {
         's': {'site_names': ['111']},
         'Ha_s': {'composition': {'H': 1}},

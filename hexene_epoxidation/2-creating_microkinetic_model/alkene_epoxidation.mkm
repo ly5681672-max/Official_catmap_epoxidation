@@ -1,103 +1,129 @@
-# 微观动力学模型参数
+#
+# Microkinetic model parameters
+# .mkm 本质是 Python 文件，由 catmap/model.py 用 exec() 执行；未写出的参数沿用 CatMAP 默认值
 
-# 1-己烯与 H2O2 的环氧化反应
+# ── 1. 反应机理：H2O2 环氧化 1-己烯（总包 H2O2 + C6H12 -> C6H12O + H2O）──
+# 语法：* = 空位；X* = 吸附态；X_g = 储库物种；-> 不可逆；<-> 可逆
+#       串联箭头自动拆为多个单元反应，中间物种登记为过渡态
+
 rxn_expressions = [
-    'H2O2_g + 2* -> H* + OOH*',
+    'H2O2_g + * -> HaOOH*',
+
     'C6H12_g + * -> C6H12*',
-    'OOH* + C6H12* + * <-> OOH-C6H12* + 2* -> C6H12O* + O* + H*', # 环氧化反应，含过渡态（TS）
-    'C6H12O* <-> C6H12O_g + *',                                  # 环氧化物脱附
-    'H* + O* <-> H-O* + * -> OH* + *',                         # H 转移，含过渡态（TS）
-    'H* + OH* -> * + H2O*',                                     # 水的生成
-    'H2O* <-> H2O_g + *',                                        # 水脱附
+
+    # R3：形成共吸附复合末态
+    'HaOOH* + C6H12* <-> HaOOH-C6H12* + * -> C6H12OHaOHb* + *',
+
+    # R4：复合末态释放环氧化物
+    'C6H12OHaOHb* <-> C6H12O_g + HaOHb*',
+
+    'HaOHb* + * <-> HaO-Hb* + * -> Ha* + OH*',
+
+    'Ha* + OH* -> * + H2O*',
+
+    'H2O* <-> H2O_g + *',
 ]
 
-# 用于微观动力学建模的表面体系（tinb 暂待验证后再纳入）
+
+
+# ── 2. 催化剂集合 ──
+# 数据表实有 15 个表面，此处 14 个：tinb（己烯吸附能 +13.197 eV）异常，暂排除
+# 本列表同时充当数据过滤器，无需删改 energies 文件
 surface_names = [
     'tife', 'timn', 'tihf', 'tire', 'timo', 'tiv', 'tizr',
-    'tico', 'titi', 'tiw', 'tita', 'ticr', 'ti', 'tini'
+    'tico', 'titi', 'tiw', 'tita', 'ticr', 'ti', 'tini', 'tinb'
 ]
 
-# 旧的 c_s 描述符在当前反应网络中并不存在。
-# OOH_s 描述 H2O2 的活化以及中间体稳定性；C6H12_s 则描述
-# 环氧化反应后表面氧物种的稳定性与其去除难易程度。
-descriptor_names = ['H_s', 'O_s']
+# ── 3. 描述符 ──
+# Ha_s：H2O2 活化 / 含氧中间体稳定性；OH_s：环氧化后余氧稳定性
+# 顺序即坐标轴：[0] = x 轴，[1] = y 轴
+descriptor_names = ['Ha_s', 'OH_s']
+descriptor_ranges = None    # 由 mkm_job.py 按 DFT 能量自动计算（margin=0，网格端点即真实催化剂）
+resolution = 15             # 50 x 50 = 2500 个描述符点，全流程耗时主导项
+temperature = 333.15        # 实验温度 60 °C
 
-# 取值范围覆盖当前的 Ti-M 体系数据，并为插值留出少量余量。
-# 描述符范围由 mkm_job.py 根据真实能量自动计算
-descriptor_ranges = None
-resolution = 50
+# ── 4. 物种定义 / 反应条件 ──
 
-# 实验反应温度：60 摄氏度
-temperature = 333.15
-
-#
-# 物种定义 / 反应条件
-#
-# 实验投料：
-#   1.2 g 1-己烯
-#   1.2 g 质量分数 30% 的 H2O2 水溶液
-#
-# 本体系为液相体系，因此这里将 CatMAP 的 "pressure" 变量用作一阶的
-# 有效活度/物种储库参数，而非字面意义上的气相分压。
-# 更定量的液相模型后续应引入溶液化学势与溶剂化校正。
 species_definitions = {}
 
-# 1-己烯有机相：采用纯液体标准态近似，活度 a ≈ 1
-species_definitions['C6H12_g'] = {
-    'pressure': 1
-}
+species_definitions['C6H12_g'] = {'pressure': 1}
+species_definitions['H2O2_g'] = {'pressure': 1}
+species_definitions['H2O_g'] = {'pressure': 0}
+species_definitions['C6H12O_g'] = {'pressure': 0}
 
-species_definitions['H2O2_g'] = {
-    'pressure': 1
-}
-
-species_definitions['H2O_g'] = {
-    'pressure': 0
-}
-
-species_definitions['C6H12O_g'] = {
-    'pressure': 0
-}
-
-# 表面活性位点
 species_definitions['s'] = {
     'site_names': ['111'],
     'total': 1
 }
 
-#
-# 数据 / 解析器参数
-#
-data_file = 'alkene_epoxidation_dft.pkl'
-input_file = 'energies_dft_neb_no_a.txt'
+# 独立吸附物种
+species_definitions.update({
 
-#
-# 热力学参数
-#
-# 实验为液相体系，而 *_g 标记的物种仅作为储库物种（reservoir species）。
-# 在获得明确的液相/溶剂化自由能之前，采用 frozen_gas 模式，
-# 以避免引入对液相不适用的气相熵校正。
-gas_thermo_mode = 'frozen_gas'
-adsorbate_thermo_mode = 'frozen_adsorbate'
-pressure_mode = 'static'
+    'Ha_s': {
+        'composition': {'H': 1}
+    },
 
-#
-# 标度关系（scaling）参数
-#
-# 强制所选的两个描述符直接映射到对应的吸附能上，
-# 其余物种由通用线性标度器（generalized linear scaler）拟合。
+    'HaOOH_s': {
+        'composition': {'H': 2, 'O': 2}
+    },
+
+    'C6H12_s': {
+        'composition': {'C': 6, 'H': 12}
+    },
+
+    'HaOHb_s': {
+        'composition': {'H': 2, 'O': 1}
+    },
+
+    'OH_s': {
+        'composition': {'O': 1, 'H': 1}
+    },
+
+    'H2O_s': {
+        'composition': {'H': 2, 'O': 1}
+    },
+
+    # R3 过渡态
+    'HaOOH-C6H12_s': {
+        'composition': {'C': 6, 'H': 14, 'O': 2}
+    },
+
+    # R3 末态共吸附复合物
+    'C6H12OHaOHb_s': {
+        'composition': {'C': 6, 'H': 14, 'O': 2}
+    },
+
+    # R5 过渡态
+    'HaO-Hb_s': {
+        'composition': {'H': 2, 'O': 1}
+    },
+
+})
+
+# ── 5. 数据文件 ──
+data_file = 'alkene_epoxidation_dft.pkl'   # 结果缓存（本流程仅作初猜，总会重算）
+input_file = 'energies_dft_neb.txt'        # DFT + NEB 能量表；frequencies 列全为 None
+
+# ── 6. 热力学修正 ──
+gas_thermo_mode = "frozen_gas"
+adsorbate_thermo_mode = 'frozen_adsorbate'    # 无频率数据，必须与上一行配套
+# pressure_mode = 'static'                      # 活度固定，不随反应消耗/平衡变化
+
+# ── 7. 标度关系 ──
+# 每个物种拟合 E_j = c1*E_Ha + c2*E_O + b；列表三项 = [c1 范围, c2 范围, 截距范围]
+# '+' 非负 / '-' 非正 / 数字=固定 / None=自由；未列出的物种套用默认 ['+', '+', None]
+# 这里写全 None 是为了解除两个描述符系数的非负约束
 scaling_constraint_dict = {
-    'H_s': [None, None, None],
-    'O_s': [None, None, None],
+    'Ha_s': ['+', 0, None],
+    'OH_s': [0, '+', None],
 }
+# 两个过渡态 OOH-C6H12_s、Hb-O_s 未指定模式 -> 走默认 initial_state 回归
 
-#
-# 求解器参数
-#
-# DEBUG = True
-decimal_precision = 200
-# tolerance = 1e-50  绝对残差容差
-# 必须使用任意精度数值，不能直接写浮点字面量 1e-510
-tolerance = __import__('mpmath').mp.mpf('1e-100')
-max_rootfinding_iterations = 300
-max_bisections = 6
+# ── 8. 求解器 ──
+DEBUG = True                    # 会产生大量调试文件，注意 git 排除
+decimal_precision = 200           # mpmath 位数；覆盖度跨多个量级，float64 会精度抵消
+# 稳态判据 |d(theta)/dt| < tolerance。此量级必须用 mp.mpf，浮点字面量会溢出
+# 提示：1e-140 对刚性体系通常难以达到，历史结论建议放宽到 1e-100
+tolerance = __import__('mpmath').mp.mpf('1e-110')
+max_rootfinding_iterations = 300  # 非线性求根迭代上限
+max_bisections = 6                # 网格点间初猜失败时的残差二分续算层数

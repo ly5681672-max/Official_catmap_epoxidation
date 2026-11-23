@@ -1,0 +1,15 @@
+surface_name	site_name	species_name	formation_energy	frequencies	reference
+tita	111	C6H12	-0.240088500000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+tita	111	C6H12O	-2.508931000000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+tita	111	C6H12OHaOHb	-2.947025500000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+tita	111	H2O	-0.458024500000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+tita	111	Ha	2.441910500000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+tita	111	HaO-Hb	1.832268000000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+tita	111	HaOHb	1.816301000000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+tita	111	HaOOH	-0.254232000000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+tita	111	HaOOH-C6H12	-1.668956500000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+tita	111	OH	-3.032164000000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+None	gas	C6H12	0.000000000000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+None	gas	C6H12O	-2.088914000000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+None	gas	H2O	0.000000000000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.
+None	gas	H2O2	0.000000000000	[]	DFT; R3 TS converted using confirmed IS coadsorption reference.

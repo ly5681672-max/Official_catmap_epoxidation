@@ -1,0 +1,177 @@
+#
+# Microkinetic model parameters
+# .mkm 本质是 Python 文件，由 catmap/model.py 用 exec() 执行；未写出的参数沿用 CatMAP 默认值
+
+# ── 1. 反应机理：H2O2 环氧化 1-己烯（总包 H2O2 + C6H12 -> C6H12O + H2O）──
+# 语法：* = 空位；X* = 吸附态；X_g = 储库物种；-> 不可逆；<-> 可逆
+#       串联箭头自动拆为多个单元反应，中间物种登记为过渡态
+
+rxn_expressions = [
+    'H2O2_g + *_Oa + *_TM -> HaOOH_s',
+    'C6H12_g + *_P -> C6H12_s',
+
+    # R3a: form the stable coadsorbed state (distinct from the R3 transition state).
+    'HaOOH_s + C6H12_s <-> HaOOH-C6H12-coads_s',
+
+    # R3b: epoxidation; Ob is available on both sides of the transition state.
+    'HaOOH-C6H12-coads_s + *_Ob <-> HaOOH-C6H12_s + *_Ob -> C6H12OHaOHb_s + *_TM',
+
+    # R4: release the epoxide into the gas phase and free the pore site.
+    'C6H12OHaOHb_s <-> C6H12O_g + HaOHb_s + *_P',
+
+    # R5: H transfer from Oa to Ob and formation of OH on TM.
+    'HaOHb_s + *_TM <-> HaO-Hb_s -> Ha_s + OH_s + *_Ob',
+
+    # R6-R7: water formation on P followed by desorption.
+    'Ha_s + OH_s + *_P -> H2O_s + *_Oa + *_TM',
+    'H2O_s <-> H2O_g + *_P',
+]
+
+
+
+# ── 2. 催化剂集合 ──
+# 数据表实有 15 个表面
+# 本列表同时充当数据过滤器，无需删改 energies 文件
+surface_names = [
+    'tife', 'timn', 'tihf', 'tire', 'timo', 'tiv', 'tizr',
+    'tico', 'titi', 'tiw', 'tita', 'ticr', 'ti', 'tini', 'tinb'
+]
+
+# ── 3. 描述符
+# Ha_s：H2O2 活化 / 含氧中间体稳定性；OH_s：环氧化后余氧稳定性
+# 顺序即坐标轴：[0] = x 轴，[1] = y 轴
+descriptor_names = ['Ha_s', 'OH_s']
+descriptor_ranges = None    # 由 mkm_job.py 按 DFT 能量自动计算（margin=0，网格端点即真实催化剂）
+resolution = 20             # 20 x 20 = 400 个描述符点；提高分辨率会显著增加全网计算时间
+temperature = 333.15        # 实验温度 60 °C
+
+# ── 4. 物种定义 / 反应条件 ──
+
+species_definitions = {}
+
+species_definitions['C6H12_g'] = {'pressure': 1}
+species_definitions['H2O2_g'] = {'pressure': 1}
+species_definitions['H2O_g'] = {'pressure': 0}
+species_definitions['C6H12O_g'] = {'pressure': 0}
+
+species_definitions['s'] = {
+    'site_names': ['111'],
+    'total': 1
+}
+
+# Distinct physical site pools; adsorbates use the legacy "_s" suffix only as
+# an energy-table key. Their actual footprints are specified below.
+for _site in ('Oa', 'TM', 'Ob', 'P'):
+    species_definitions[_site] = {
+        'site_names': ['111'],
+        'total': 1
+    }
+
+# Number of each physical site occupied by one adsorbed intermediate.
+multisite_site_totals = {'Oa': 1, 'TM': 1, 'Ob': 1, 'P': 1}
+multisite_occupancy = {
+    'HaOOH_s': ('Oa', 'TM'),
+    'C6H12_s': ('P',),
+    'HaOOH-C6H12-coads_s': ('Oa', 'TM', 'P'),
+    'HaOOH-C6H12_s': ('Oa', 'TM', 'P'),
+    'C6H12OHaOHb_s': ('Oa', 'Ob', 'P'),
+    'HaOHb_s': ('Oa', 'Ob'),
+    'HaO-Hb_s': ('Oa', 'Ob', 'TM'),
+    'Ha_s': ('Oa',),
+    'OH_s': ('TM',),
+    'H2O_s': ('P',),
+}
+# Ha and OH are always formed and consumed together in this network. The
+# clean-surface steady state therefore has equal coverages; this removes the
+# dependent kinetic equation without merging their physical site identities.
+multisite_invariant_constraints = [('Ha_s', 'OH_s', 0)]
+
+# 独立吸附物种
+species_definitions.update({
+
+    'Ha_s': {
+        'composition': {'H': 1}
+    },
+
+    'HaOOH_s': {
+        'composition': {'H': 2, 'O': 2}
+    },
+
+    'HaOOH-C6H12-coads_s': {
+        'composition': {'C': 6, 'H': 14, 'O': 2}
+    },
+
+    'C6H12_s': {
+        'composition': {'C': 6, 'H': 12}
+    },
+
+    'HaOHb_s': {
+        'composition': {'H': 2, 'O': 1}
+    },
+
+    'OH_s': {
+        'composition': {'O': 1, 'H': 1}
+    },
+
+    'H2O_s': {
+        'composition': {'H': 2, 'O': 1}
+    },
+
+    # R3 过渡态
+    'HaOOH-C6H12_s': {
+        'composition': {'C': 6, 'H': 14, 'O': 2}
+    },
+
+    # R3 末态共吸附复合物
+    'C6H12OHaOHb_s': {
+        'composition': {'C': 6, 'H': 14, 'O': 2}
+    },
+
+    # R5 过渡态
+    'HaO-Hb_s': {
+        'composition': {'H': 2, 'O': 1}
+    },
+
+})
+
+# ── 5. 数据文件 ──
+data_file = 'alkene_epoxidation_multisite_dft.pkl'  # 隔离旧单一位点模型缓存
+input_file = 'energies_dft_multisite.txt'  # 由 Excel 数据库按当前机理生成，含稳定共吸附态
+
+# ── 6. 热力学修正 ──
+gas_thermo_mode = "frozen_gas"
+adsorbate_thermo_mode = 'frozen_adsorbate'    # 无频率数据，必须与上一行配套
+# pressure_mode = 'static'                      # 活度固定，不随反应消耗/平衡变化
+
+# ── 7. 标度关系 ──
+# 每个物种拟合 E_j = c1*E_Ha + c2*E_O + b；列表三项 = [c1 范围, c2 范围, 截距范围]
+# '+' 非负 / '-' 非正 / 数字=固定 / None=自由；未列出的物种套用默认 ['+', '+', None]
+# 这里写全 None 是为了解除两个描述符系数的非负约束
+scaling_constraint_dict = {
+    'Ha_s': ['+', 0, None],
+    'OH_s': [0, '+', None],
+    'HaOOH-C6H12-coads_s': [None, None, None],
+    'HaOOH-C6H12_s': 'BEP',
+    'HaO-Hb_s': 'BEP',
+}
+# region 过渡态标度模式说明（Hammond 假说）
+# CatMAP 用回归 E_TS = m·E_x + b 外推过渡态能量，决定活化能 Eₐ → 速率常数 k。
+# initial_state：E_x = 反应物侧总能量（能量和is更接近）← 本模型默认
+# final_state  ：E_x = 产物侧总能量（能量和fs更接近）
+# BEP          ：E_x = E_FS − E_IS（经典 Brønsted–Evans–Polanyi）
+# 想切换示例：'HaOOH-C6H12_s': 'BEP', 'HaO-Hb_s': 'final_state'
+# endregion
+# 两个过渡态 HaOOH-C6H12_s、HaO-Hb_s 未指定模式 -> 走默认 initial_state 回归
+
+# ── 8. 求解器 ──
+# DEBUG = True                    # 会产生大量调试文件，注意 git 排除
+decimal_precision = 200           # mpmath 位数；覆盖度跨多个量级，float64 会精度抵消
+use_numbers_solver = False        # 数值变量变换按单 site 分组，不适用于跨位点吸附物
+analytical_jacobian = False       # CatMAP 原解析雅可比按单一 site 求导，会漏掉多位点空位项
+perturbation_size = 1e-6          # DRC 有限差分步长(eV)；1e-14 时 Δkf 落在残差噪声内，扰动点无解
+residual_threshold = 0.999        # 放宽 stagnation 判据，配合相对步长 FD 才收敛得动
+max_initial_guesses = 12          # 包含 CatMAP 热力学猜测和多位点模型的物理初猜
+# 稳态判据 |d(theta)/dt| < tolerance。此量级必须用 mp.mpf，浮点字面量会溢出。
+tolerance = __import__('mpmath').mp.mpf('1e-100')
+max_rootfinding_iterations = 300  # 非线性求根迭代上限
+max_bisections = 6                # 网格点间初猜失败时的残差二分续算层数

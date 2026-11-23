@@ -1,0 +1,1293 @@
+from numpy import array
+
+try:
+    import cPickle as pickle
+
+except: #workaround for python3.X
+    import _pickle as pickle
+
+
+from mpmath import mpf 
+
+
+from mpmath import mpf 
+
+parser = None
+
+scaler = 'GeneralizedLinearScaler'
+
+thermodynamics = 'ThermoCorrections'
+
+solver = 'SteadyStateSolver'
+
+mapper = 'MinResidMapper'
+
+binary_data = pickle.load(open("H:/catmap/Official_catmap_epoxidation/hexene_epoxidation/2-creating_microkinetic_model/descriptor_Ha_OH/alkene_epoxidation_20261123_091702_749.pkl","rb"))
+
+locals().update(binary_data)
+
+__citation__ = """If you find CatMAP useful to your research, please cite both the following papers:
+
+ Medford, A. J., Shi, C., Hoffmann, M. J., Lausche, A. C., Fitzgibbon, S. R., Bligaard, T., & Nørskov, J. K. (2015). CatMAP: a software package for descriptor-based microkinetic mapping of catalytic trends. Catalysis Letters, 145, 794-807. 
+ Vijay, S., H. Heenen, H., Singh, A. R., Chan, K., & Voss, J. (2024). Number of sites-based solver for determining coverages from steady-state mean-field micro-kinetic models. Journal of Computational Chemistry, 45(9), 546-551.
+"""
+A_uc = None
+
+DEBUG = False
+
+adsorbate_interaction_model = 'ideal'
+
+adsorbate_interactions = None
+
+adsorbate_names = ('C6H12OHaOHb_s', 'C6H12_s', 'H2O_s', 'HaOHb_s', 'HaOOH_s', 'Ha_s', 'OH_s')
+
+adsorbate_thermo_mode = 'frozen_adsorbate'
+
+analytical_jacobian = True
+
+atomic_reservoir_dict = {'H': 'H2O2_g', 'O': 'H2O_g', 'C': 'C6H12_g'}
+
+atomic_reservoir_list = [{'H': 'C6H12O_g', 'O': 'H2O2_g', 'C': 'C6H12_g'}, {'H': 'C6H12O_g', 'O': 'H2O_g', 'C': 'C6H12_g'}, {'H': 'H2O2_g', 'O': 'H2O_g', 'C': 'C6H12O_g'}, {'H': 'H2O2_g', 'O': 'H2O_g', 'C': 'C6H12_g'}]
+
+atoms_dict = {}
+
+avoid_scaling = False
+
+citation_info_written = True
+
+coefficient_maxs = [[1e+99, 1e+99, 1e+99], [1e+99, 1e+99, 1e+99], [1e+99, 1e+99, 1e+99], [1e+99, 1e+99, 1e+99], [1e+99, 1e+99, 1e+99], [1e+99, 0.0, 1e+99], [0.0, 1e+99, 1e+99], [1e+99, 1e+99, 1e+99], [1e+99, 1e+99, 1e+99]]
+
+coefficient_mins = [[0, 0, -1e+99], [0, 0, -1e+99], [0, 0, -1e+99], [0, 0, -1e+99], [0, 0, -1e+99], [0, 0.0, -1e+99], [0.0, 0, -1e+99], [0, 0, -1e+99], [0, 0, -1e+99]]
+
+coverage_headers = ['coverage', 'coadsorbate_coverage']
+
+data_file = 'H:/catmap/Official_catmap_epoxidation/hexene_epoxidation/2-creating_microkinetic_model/descriptor_Ha_OH/alkene_epoxidation_20261123_091702_749.pkl'
+
+decimal_precision = 200
+
+default_constraints = ['+', '+', None]
+
+default_interaction_constraints = None
+
+descriptor_decimal_precision = 2
+
+descriptor_dict = {'tife': [1.075, -1.26], 'timn': [1.826, -0.588], 'tihf': [3.143, 0.422], 'tire': [2.47, -0.172], 'timo': [2.28, -2.105], 'tiv': [2.815, -1.234], 'tizr': [3.038, 0.469], 'tico': [1.034, 0.459], 'titi': [2.279, -0.28], 'tiw': [2.841, -1.996], 'tita': [2.442, -3.032], 'ticr': [2.068, -1.249], 'ti': [4.465, 1.041], 'tini': [0.328, -0.365], 'tinb': [2.455, -2.752]}
+
+descriptor_names = ('Ha_s', 'OH_s')
+
+descriptor_ranges = [[-0.4993999999999999, 5.2924], [-3.8466, 1.8556]]
+
+echem_transition_state_names = []
+
+electrochemical_thermo_mode = 'simple_electrochemical'
+
+elementary_rxns = ([['H2O2_g', 's'], ['HaOOH_s']], [['C6H12_g', 's'], ['C6H12_s']], [['HaOOH_s', 'C6H12_s'], ['HaOOH-C6H12_s', 's'], ['C6H12OHaOHb_s', 's']], [['C6H12OHaOHb_s'], ['C6H12O_g', 'HaOHb_s']], [['HaOHb_s', 's'], ['HaO-Hb_s', 's'], ['Ha_s', 'OH_s']], [['Ha_s', 'OH_s'], ['s', 'H2O_s']], [['H2O_s'], ['H2O_g', 's']])
+
+estimate_frequencies = True
+
+extrapolate_coverages = False
+
+fix_x_star = False
+
+fixed_entropy_dict = {'H2_g': 0.00135, 'other': 0.002}
+
+force_recalculation = False
+
+force_recompilation = False
+
+frequency_dict = {'C6H12_g': [], 'H2O2_g': [], 'H2O_g': [], 'C6H12O_g': [], 's': [], 'Ha_s': [], 'HaOOH_s': [], 'C6H12_s': [], 'HaOHb_s': [], 'OH_s': [], 'H2O_s': [], 'HaOOH-C6H12_s': [], 'C6H12OHaOHb_s': [], 'HaO-Hb_s': [], '*_s': [], 'g': [], '*_g': []}
+
+frequency_surface_names = []
+
+frequency_unit_conversion = 0.0001239842
+
+gas_names = ('C6H12O_g', 'C6H12_g', 'H2O2_g', 'H2O_g')
+
+gas_pressures = [0, 1, 1, 0]
+
+gas_thermo_mode = 'frozen_gas'
+
+hbond_dict = {'COOH': -0.25, 'OCHO': 0.0, 'CO': -0.1, 'CHO': -0.1, 'CH2O': 0.0, 'OCH3': 0.0, 'O': 0.0, 'OH': -0.5, 'H': 0.0, 'COH': -0.25, 'C': 0.0, 'CH': 0.0, 'CH2': 0.0, 'CH3': 0.0, 'CHOH': -0.25, 'COHOH': -0.25, 'OCH2O': 0.0, 'CH2OH': -0.25, 'OCHCH2': 0.0, 'OCHCHO': 0.0}
+
+hindered_ads_params = {}
+
+ideal_gas_params = {'H2_g': [2, 'linear', 0], 'N2_g': [2, 'linear', 0], 'O2_g': [2, 'linear', 1.0], 'H2O_g': [2, 'nonlinear', 0], 'CO_g': [1, 'linear', 0], 'CH4_g': [12, 'nonlinear', 0], 'NH3_g': [3, 'nonlinear', 0], 'CH3OH_g': [1, 'nonlinear', 0], 'CH3CH2OH_g': [1, 'nonlinear', 0], 'CO2_g': [2, 'linear', 0], 'CH2O_g': [2, 'nonlinear', 0], 'HCOOH_g': [1, 'nonlinear', 0], 'CH2CH2_g': [4, 'nonlinear', 0], 'CH3CHCH2_g': [1, 'nonlinear', 0], 'CH3CH2CHCH2_g': [1, 'nonlinear', 0], 'CH3CHCHCH3_g': [2, 'nonlinear', 0], 'CH3CH3CCH2_g': [2, 'nonlinear', 0], 'pe_g': [2, 'linear', 0], 'C2H2_g': [2, 'linear', 0], 'C2H4_g': [4, 'nonlinear', 0], 'C2H6_g': [6, 'nonlinear', 0], 'C3H6_g': [1, 'nonlinear', 0], 'CH3COOH_g': [1, 'nonlinear', 0], 'CH3CHO_g': [1, 'nonlinear', 0], 'C5H4O2_g': [1, 'nonlinear', 0], 'C5H6O2_g': [1, 'nonlinear', 0], 'C5H6O_g': [1, 'nonlinear', 0], 'HCl_g': [1, 'linear', 0], 'Cl2_g': [2, 'linear', 0]}
+
+input_file = 'energies_dft_neb.txt'
+
+interaction_fitting_mode = None
+
+interaction_surface_names = None
+
+internally_constrain_coverages = True
+
+log_file = 'H:\\catmap\\Official_catmap_epoxidation\\hexene_epoxidation\\2-creating_microkinetic_model\\descriptor_Ha_OH\\alkene_epoxidation.log'
+
+max_bisections = 6
+
+max_damping_iterations = 10
+
+max_initial_guesses = 3
+
+max_rootfinding_iterations = 300
+
+max_self_interaction = 'Pd'
+
+model_name = 'H:\\catmap\\Official_catmap_epoxidation\\hexene_epoxidation\\2-creating_microkinetic_model\\.alkene_epoxidation_20261123_091702_749'
+
+numerical_representation = 'mpmath'
+
+optimize_analytical_expressions = False
+
+outer_solver_log = 'outer_solver.log'
+
+output_labels = {'coverage': ('C6H12OHaOHb_s', 'C6H12_s', 'H2O_s', 'HaOHb_s', 'HaOOH_s', 'Ha_s', 'OH_s'), 'rate': ([['H2O2_g', 's'], ['HaOOH_s']], [['C6H12_g', 's'], ['C6H12_s']], [['HaOOH_s', 'C6H12_s'], ['HaOOH-C6H12_s', 's'], ['C6H12OHaOHb_s', 's']], [['C6H12OHaOHb_s'], ['C6H12O_g', 'HaOHb_s']], [['HaOHb_s', 's'], ['HaO-Hb_s', 's'], ['Ha_s', 'OH_s']], [['Ha_s', 'OH_s'], ['s', 'H2O_s']], [['H2O_s'], ['H2O_g', 's']]), 'rate_control': [('C6H12O_g', 'C6H12_g', 'H2O2_g', 'H2O_g'), ('C6H12OHaOHb_s', 'C6H12_s', 'H2O_s', 'HaOHb_s', 'HaOOH_s', 'Ha_s', 'OH_s', 'HaO-Hb_s', 'HaOOH-C6H12_s')], 'turnover_frequency': ('C6H12O_g', 'C6H12_g', 'H2O2_g', 'H2O_g'), 'production_rate': ('C6H12O_g', 'C6H12_g', 'H2O2_g', 'H2O_g')}
+
+output_variables = ['coverage', 'rate', 'production_rate', 'turnover_frequency', 'rate_control']
+
+parameter_dict = {'Ha_s': [1.075, 1.826, 3.143, 2.47, 2.28, 2.815, 3.038, 1.034, 2.279, 2.841, 2.442, 2.068, 4.465, 0.328, 2.455], 'HaOOH_s': [-0.218, -0.226, 0.141, -0.407, 0.125, 0.504, 0.164, 0.207, -0.146, 0.29, -0.254, 0.043, 0.64, -0.782, -0.077], 'C6H12_s': [-1.213, -0.119, -0.087, -0.123, -0.094, -0.101, -0.183, -1.008, -0.186, -4.078, -0.24, -0.168, -0.099, -0.043, -0.313], 'HaOHb_s': [-0.48, 1.41, 2.51, 1.22, 1.773, 2.189, -2.589, 0.775, 0.85, 1.639, 1.816, 1.649, 0.293, 0.247, 1.825], 'OH_s': [-1.26, -0.588, 0.422, -0.172, -2.105, -1.234, 0.469, 0.459, -0.28, -1.996, -3.032, -1.249, 1.041, -0.365, -2.752], 'H2O_s': [-0.935, -0.05, -0.115, -0.158, -0.219, 0.044, -0.121, 0.174, -0.952, -0.263, -0.458, -0.198, 0.188, -0.289, -0.465], 'HaOOH-C6H12_s': [-1.309, 0.176, 0.418, 0.252, 0.29, 0.596, 0.464, -0.848, 0.157, -0.174, -1.373, 0.568, 0.742, -0.36, -1.173], 'C6H12OHaOHb_s': [-3.648, -2.31, -2.226, -2.12, -2.091, -1.749, -2.166, -1.644, -2.55, -2.283, -2.651, -2.211, -1.887, -2.798, -2.432], 'HaO-Hb_s': [-0.307, 1.599, 2.734, 1.437, 1.76, 2.164, -2.527, 1.482, 1.007, 1.748, 1.832, 1.455, 0.571, 0.28, 1.853]}
+
+parameter_mode = 'formation_energy'
+
+parameter_names = ('C6H12OHaOHb_s', 'C6H12_s', 'H2O_s', 'HaOHb_s', 'HaOOH_s', 'Ha_s', 'OH_s', 'HaO-Hb_s', 'HaOOH-C6H12_s')
+
+parse_headers = ['formation_energy', 'frequencies']
+
+perturbation_size = 1e-14
+
+prefactor_list = ['kB*T/h', 'kB*T/h', 'kB*T/h', 'kB*T/h', 'kB*T/h', 'kB*T/h', 'kB*T/h']
+
+pressure_mode = 'static'
+
+required_headers = ['species_name', 'surface_name', 'site_name', 'formation_energy', 'frequencies', 'reference']
+
+residual_threshold = 0.9
+
+resolution = [20, 20]
+
+rxn_expressions = ['H2O2_g + * -> HaOOH*', 'C6H12_g + * -> C6H12*', 'HaOOH* + C6H12* <-> HaOOH-C6H12* + * -> C6H12OHaOHb* + *', 'C6H12OHaOHb* <-> C6H12O_g + HaOHb*', 'HaOHb* + * <-> HaO-Hb* + * -> Ha* + OH*', 'Ha* + OH* -> * + H2O*', 'H2O* <-> H2O_g + *']
+
+rxn_options_dict = {'prefactor': {}, 'beta': {}}
+
+scaling_constraint_dict = {'Ha_s': ['+', 0, None], 'OH_s': [0, '+', None], 'HaOOH-C6H12_s': 'BEP', 'HaO-Hb_s': 'BEP'}
+
+search_directions = [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0], [-1, 1], [1, 1], [1, -1], [-1, -1]]
+
+setup_file = 'H:\\catmap\\Official_catmap_epoxidation\\hexene_epoxidation\\2-creating_microkinetic_model\\.alkene_epoxidation_20261123_091702_749.mkm'
+
+shomate_params = {'H2_g:298-1000': [33.066178, -11.363417, 11.432816, -2.772874, -0.158558, -9.980797, 172.707974, 0], 'H2_g:1000-2500': [18.563083, 12.257357, -2.859786, 0.268238, 1.97799, -1.147438, 156.288133, 0], 'H2_g:2500-6000': [43.41356, -4.293079, 1.272428, -0.096876, -20.533862, -38.515158, 162.081354, 0], 'CH4_g:298-1300': [-0.703029, 108.4773, -42.52157, 5.862788, 0.678565, -76.84376, 158.7163, -74.8731], 'CH4_g:1300-1600': [85.81217, 11.26467, -2.114146, 0.13819, -26.42221, -153.5327, 224.4143, -74.8731], 'CO_g:298-1300': [25.56759, 6.09613, 4.054656, -2.671201, 0.131021, -118.0089, 227.3665, -110.5271], 'CO_g:1300-1600': [35.1507, 1.300095, -0.205921, 0.01355, -3.28278, -127.8375, 231.712, -110.5271], 'H2O_g:100-500': [36.303952, -24.11232, 63.64111, -38.9524, -0.01385, -10.23966, 237.39431, 0.0], 'H2O_g:500-1700': [30.092, 6.832514, 6.793435, -2.53448, 0.082139, -250.881, 223.3967, -241.8264], 'H2O_g:1700-6000': [41.96426, 8.622053, -1.49978, 0.098119, -11.15764, -272.1797, 219.7809, -241.8264], 'CO2_g:298-1200': [24.99735, 55.18696, -33.69137, 7.948387, -0.136638, -403.6075, 228.2431, -393.5224], 'CO2_g:1200-6000': [58.16639, 2.720075, -0.492289, 0.038844, -6.447293, -425.9186, 263.6125, -393.5224], 'O2_g:100-700': [31.32234, -20.23531, 57.8664, -36.50624, -0.007374, -8.903471, 246.7945, 0.0], 'O2_g:700-2000': [30.03235, 8.772972, -3.988133, 0.788313, -0.741599, -11.32468, 236.1663, 0.0], 'O2_g:2000-6000': [20.91111, 10.72071, -2.020498, 0.146449, 9.245722, 5.337651, 237.6185, 0.0], 'NH3_g:298-1400': [19.99563, 49.77119, -15.37599, 1.921168, 0.189174, -53.30667, 203.8591, -45.89806], 'N2_g:100-500': [28.98641, 1.853978, -9.647459, 16.63537, 0.000117, -8.671914, 226.4168, 0.0], 'N2_g:500-2000': [19.50583, 19.88705, -8.598535, 1.369784, 0.527601, -4.935202, 212.39, 0.0], 'N2O_g:298-1400': [27.67988, 51.14898, -30.64454, 6.847911, -0.157906, 71.24934, 238.6164, 82.04824], 'NO2_g:298-1200': [16.10857, 75.89525, -54.3874, 14.30777, 0.239423, 26.17464, 240.5386, 33.09502], 'NO_g:298-1200': [23.83491, 12.58878, -1.139011, -1.497459, 0.214194, 83.35783, 237.1219, 90.29114], 'NO3_g:298-1200': [11.22316, 166.3889, -148.4458, 47.40598, -0.176791, 61.00858, 221.7679, 71.128], 'HNO2_g:298-1200': [24.89974, 91.37563, -64.84614, 17.92007, -0.134737, -88.13596, 254.2671, -76.73498], 'HNO3_g:298-1200': [19.63229, 153.9599, -115.8378, 32.87955, -0.249114, -146.8818, 247.7049, -134.306], 'HCN_g:298-1200': [32.69373, 22.59205, -4.369142, -0.407697, -0.282399, 123.4811, 233.2597, 135.1432], 'CH2CH2_g:298-1200': [-6.38788, 184.4019, -112.9718, 28.49593, 0.31554, 48.17332, 163.1568, 52.46694], 'CH2O_g:298-1500': [5.193767, 93.23249, -44.85457, 7.882279, 0.551175, -119.3591, 202.4663, -115.8972], 'CH3OH_g:298-1500': [-1.0845814245433651, 153.2463565199489, -79.53050359618254, 16.47130239316011, 0.5220334601533215, -4.897417024069, 199.1893745506112, 0.0], 'C5H4O2_g:100-1500': [-16.36694, 0.46958, -0.000331925, 8.50912e-08, 198590.9145, -1661.34999, -15.68938, 12461.34999], 'C5H6O2_g:100-1500': [-18.57626, 0.50733, -0.000335824, 8.28263e-08, 231619.2141, -6357.53523, 2.75692, 7057.53523], 'C5H6O_g:50-1500': [1.26847, 0.35388, -0.000173962, 2.87427e-08, 48401.71207, -5691.94893, -85.38991, 7191.94893], 'Cl2_g:298-1000': [33.0506, 12.2294, -12.0651, 4.38533, -0.159494, -10.8348, 259.029, 0.0], 'HCl_g:298-1200': [32.12392, -13.45805, 19.86852, -6.853936, -0.049672, -101.6206, 228.6866, -92.31201], 'CH3CH2OH_g:298-1500': [-4.7367880805894265, 271.96181550301463, -169.34946529216657, 43.73860153608533, 0.24643430702178773, -9.828280829187861, 203.3325622617075, 0.0], 'CH3CHO_g:298-1500': [4.8037386340099095, 185.92002366990326, -99.1084610902012, 20.61473919069016, 0.2770802548558646, -8.566600040790945, 220.00244674443837, 0.0], 'HCOOH_g:298-1500': [3.802752304225226, 153.66217894746168, -84.64046773816926, 16.297377707561505, 0.2772064997263338, -6.16527, 212.9698972559699, 0]}
+
+site_names = ('s', 'g')
+
+species_definitions = {'C6H12_g': {'name': 'C6H12', 'site': 'g', 'type': 'gas', 'n_sites': 0, 'composition': {'H': 12, 'C': 6}, 'pressure': 1, 'formation_energy': 0.0, 'formation_energy_source': 'Input File Tutorial.', 'frequencies': []}, 'H2O2_g': {'name': 'H2O2', 'site': 'g', 'type': 'gas', 'n_sites': 0, 'composition': {'H': 2, 'O': 2}, 'pressure': 1, 'formation_energy': 0.0, 'formation_energy_source': 'Input File Tutorial.', 'frequencies': []}, 'H2O_g': {'name': 'H2O', 'site': 'g', 'type': 'gas', 'n_sites': 0, 'composition': {'H': 2, 'O': 1}, 'pressure': 0, 'formation_energy': 0.0, 'formation_energy_source': 'Input File Tutorial.', 'frequencies': []}, 'C6H12O_g': {'name': 'C6H12O', 'site': 'g', 'type': 'gas', 'n_sites': 0, 'composition': {'H': 12, 'O': 1, 'C': 6}, 'pressure': 0, 'formation_energy': -2.089, 'formation_energy_source': 'Input File Tutorial.', 'frequencies': []}, 's': {'name': 's', 'site': 's', 'type': 'site', 'formation_energy': 0, 'n_sites': 1, 'composition': {}, 'site_names': ['111'], 'total': 1, 'frequencies': []}, 'Ha_s': {'name': 'Ha', 'site': 's', 'type': 'adsorbate', 'n_sites': 1, 'composition': {'H': 1}, 'formation_energy': [1.075, 1.826, 3.143, 2.47, 2.28, 2.815, 3.038, 1.034, 2.279, 2.841, 2.442, 2.068, 4.465, 0.328, 2.455], 'formation_energy_source': ['Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.'], 'frequencies': []}, 'HaOOH_s': {'name': 'HaOOH', 'site': 's', 'type': 'adsorbate', 'n_sites': 1, 'composition': {'H': 2, 'O': 2}, 'formation_energy': [-0.218, -0.226, 0.141, -0.407, 0.125, 0.504, 0.164, 0.207, -0.146, 0.29, -0.254, 0.043, 0.64, -0.782, -0.077], 'formation_energy_source': ['Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.'], 'frequencies': []}, 'C6H12_s': {'name': 'C6H12', 'site': 's', 'type': 'adsorbate', 'n_sites': 1, 'composition': {'C': 6, 'H': 12}, 'formation_energy': [-1.213, -0.119, -0.087, -0.123, -0.094, -0.101, -0.183, -1.008, -0.186, -4.078, -0.24, -0.168, -0.099, -0.043, -0.313], 'formation_energy_source': ['Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.'], 'frequencies': []}, 'HaOHb_s': {'name': 'HaOHb', 'site': 's', 'type': 'adsorbate', 'n_sites': 1, 'composition': {'H': 2, 'O': 1}, 'formation_energy': [-0.48, 1.41, 2.51, 1.22, 1.773, 2.189, -2.589, 0.775, 0.85, 1.639, 1.816, 1.649, 0.293, 0.247, 1.825], 'formation_energy_source': ['Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.'], 'frequencies': []}, 'OH_s': {'name': 'OH', 'site': 's', 'type': 'adsorbate', 'n_sites': 1, 'composition': {'O': 1, 'H': 1}, 'formation_energy': [-1.26, -0.588, 0.422, -0.172, -2.105, -1.234, 0.469, 0.459, -0.28, -1.996, -3.032, -1.249, 1.041, -0.365, -2.752], 'formation_energy_source': ['Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.'], 'frequencies': []}, 'H2O_s': {'name': 'H2O', 'site': 's', 'type': 'adsorbate', 'n_sites': 1, 'composition': {'H': 2, 'O': 1}, 'formation_energy': [-0.935, -0.05, -0.115, -0.158, -0.219, 0.044, -0.121, 0.174, -0.952, -0.263, -0.458, -0.198, 0.188, -0.289, -0.465], 'formation_energy_source': ['Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.'], 'frequencies': []}, 'HaOOH-C6H12_s': {'name': 'HaOOH-C6H12', 'site': 's', 'type': 'transition_state', 'n_sites': 1, 'composition': {'C': 6, 'H': 14, 'O': 2}, 'formation_energy': [-1.309, 0.176, 0.418, 0.252, 0.29, 0.596, 0.464, -0.848, 0.157, -0.174, -1.373, 0.568, 0.742, -0.36, -1.173], 'formation_energy_source': ['Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.'], 'frequencies': []}, 'C6H12OHaOHb_s': {'name': 'C6H12OHaOHb', 'site': 's', 'type': 'adsorbate', 'n_sites': 1, 'composition': {'C': 6, 'H': 14, 'O': 2}, 'formation_energy': [-3.648, -2.31, -2.226, -2.12, -2.091, -1.749, -2.166, -1.644, -2.55, -2.283, -2.651, -2.211, -1.887, -2.798, -2.432], 'formation_energy_source': ['Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.'], 'frequencies': []}, 'HaO-Hb_s': {'name': 'HaO-Hb', 'site': 's', 'type': 'transition_state', 'n_sites': 1, 'composition': {'H': 2, 'O': 1}, 'formation_energy': [-0.307, 1.599, 2.734, 1.437, 1.76, 2.164, -2.527, 1.482, 1.007, 1.748, 1.832, 1.455, 0.571, 0.28, 1.853], 'formation_energy_source': ['Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.', 'Input File Tutorial.'], 'frequencies': []}, '*_s': {'name': 's', 'site': 's', 'type': 'site', 'formation_energy': 0, 'n_sites': 1, 'composition': {}, 'site_names': ['111'], 'total': 1, 'frequencies': []}, 'g': {'name': 'g', 'site': 'g', 'type': 'site', 'formation_energy': 0, 'n_sites': 0, 'site_names': ['gas'], 'total': 0, 'composition': {}, 'frequencies': []}, '*_g': {'name': 'g', 'site': 'g', 'type': 'site', 'formation_energy': 0, 'n_sites': 0, 'site_names': ['gas'], 'total': 0, 'composition': {}, 'frequencies': []}}
+
+standard_coadsorbate_coverage = 'min'
+
+standard_coverage = 'min'
+
+surface_names = ('tife', 'timn', 'tihf', 'tire', 'timo', 'tiv', 'tizr', 'tico', 'titi', 'tiw', 'tita', 'ticr', 'ti', 'tini', 'tinb')
+
+temperature = 333.15
+
+thermodynamic_corrections = ['gas', 'adsorbate']
+
+thermodynamic_variables = ['temperature', 'gas_pressures', 'voltage', 'beta', 'pH', 'Upzc', 'gas_thermo_mode', 'adsorbate_thermo_mode']
+
+transition_state_cross_interaction_mode = 'transition_state_scaling'
+
+transition_state_names = ('HaO-Hb_s', 'HaOOH-C6H12_s')
+
+transition_state_scaling_coefficients = [[np.float64(0.02645817424779228), np.float64(0.11875659979049939)], [np.float64(0.8284560477897084), np.float64(1.907280221113471)]]
+
+transition_state_scaling_mode = 'initial_state'
+
+transition_state_scaling_parameters = {}
+
+use_numbers_solver = True
+
+verbose = 1
+
+stdout = """header_evaluation: fail - could not save tolerance = mpf('1.0000000000000000199918998026028836196477607885341594201826030059365956992555434676176762886132929895827460748109118507985282705397496540222684360419612636083562831412787179427249289424690806658916305930004345786023014502507945e-100')
+
+
+mapper_iteration_0: status - 400 points do not have valid solution.
+minresid_iteration_0: success - [ 5.29, 1.86] using coverages from [ 5.29, 1.86]
+minresid_iteration_0: success - [ 5.29, 1.56] using coverages from [ 5.29, 1.56]
+minresid_iteration_0: success - [ 5.29, 1.26] using coverages from [ 5.29, 1.26]
+minresid_iteration_0: success - [ 5.29, 0.96] using coverages from [ 5.29, 0.96]
+minresid_iteration_0: success - [ 5.29, 0.66] using coverages from [ 5.29, 0.66]
+minresid_iteration_0: success - [ 5.29, 0.36] using coverages from [ 5.29, 0.36]
+minresid_iteration_0: success - [ 5.29, 0.05] using coverages from [ 5.29, 0.05]
+minresid_iteration_0: success - [ 5.29,-0.25] using coverages from [ 5.29,-0.25]
+minresid_iteration_0: success - [ 5.29,-0.55] using coverages from [ 5.29,-0.55]
+minresid_iteration_0: success - [ 5.29,-0.85] using coverages from [ 5.29,-0.85]
+minresid_iteration_0: success - [ 5.29,-1.15] using coverages from [ 5.29,-1.15]
+minresid_iteration_0: success - [ 5.29,-1.45] using coverages from [ 5.29,-1.45]
+minresid_iteration_0: success - [ 5.29,-1.75] using coverages from [ 5.29,-1.75]
+minresid_iteration_0: success - [ 5.29,-2.05] using coverages from [ 5.29,-2.05]
+minresid_iteration_0: success - [ 5.29,-2.35] using coverages from [ 5.29,-2.35]
+minresid_iteration_0: success - [ 5.29,-2.65] using coverages from [ 5.29,-2.65]
+minresid_iteration_0: success - [ 5.29,-2.95] using coverages from [ 5.29,-2.95]
+minresid_iteration_0: success - [ 5.29,-3.25] using coverages from [ 5.29,-3.25]
+minresid_iteration_0: success - [ 5.29,-3.55] using coverages from [ 5.29,-3.55]
+minresid_iteration_0: success - [ 5.29,-3.85] using coverages from [ 5.29,-3.85]
+minresid_iteration_0: success - [ 4.99, 1.86] using coverages from [ 4.99, 1.86]
+minresid_iteration_0: success - [ 4.99, 1.56] using coverages from [ 4.99, 1.56]
+minresid_iteration_0: success - [ 4.99, 1.26] using coverages from [ 4.99, 1.26]
+minresid_iteration_0: success - [ 4.99, 0.96] using coverages from [ 4.99, 0.96]
+minresid_iteration_0: success - [ 4.99, 0.66] using coverages from [ 4.99, 0.66]
+minresid_iteration_0: success - [ 4.99, 0.36] using coverages from [ 4.99, 0.36]
+minresid_iteration_0: success - [ 4.99, 0.05] using coverages from [ 4.99, 0.05]
+minresid_iteration_0: success - [ 4.99,-0.25] using coverages from [ 4.99,-0.25]
+minresid_iteration_0: success - [ 4.99,-0.55] using coverages from [ 4.99,-0.55]
+minresid_iteration_0: success - [ 4.99,-0.85] using coverages from [ 4.99,-0.85]
+minresid_iteration_0: success - [ 4.99,-1.15] using coverages from [ 4.99,-1.15]
+minresid_iteration_0: success - [ 4.99,-1.45] using coverages from [ 4.99,-1.45]
+minresid_iteration_0: success - [ 4.99,-1.75] using coverages from [ 4.99,-1.75]
+minresid_iteration_0: success - [ 4.99,-2.05] using coverages from [ 4.99,-2.05]
+minresid_iteration_0: success - [ 4.99,-2.35] using coverages from [ 4.99,-2.35]
+minresid_iteration_0: success - [ 4.99,-2.65] using coverages from [ 4.99,-2.65]
+minresid_iteration_0: success - [ 4.99,-2.95] using coverages from [ 4.99,-2.95]
+minresid_iteration_0: success - [ 4.99,-3.25] using coverages from [ 4.99,-3.25]
+minresid_iteration_0: success - [ 4.99,-3.55] using coverages from [ 4.99,-3.55]
+minresid_iteration_0: success - [ 4.99,-3.85] using coverages from [ 4.99,-3.85]
+minresid_iteration_0: success - [ 4.68, 1.86] using coverages from [ 4.68, 1.86]
+minresid_iteration_0: success - [ 4.68, 1.56] using coverages from [ 4.68, 1.56]
+minresid_iteration_0: success - [ 4.68, 1.26] using coverages from [ 4.68, 1.26]
+minresid_iteration_0: success - [ 4.68, 0.96] using coverages from [ 4.68, 0.96]
+minresid_iteration_0: success - [ 4.68, 0.66] using coverages from [ 4.68, 0.66]
+minresid_iteration_0: success - [ 4.68, 0.36] using coverages from [ 4.68, 0.36]
+minresid_iteration_0: success - [ 4.68, 0.05] using coverages from [ 4.68, 0.05]
+minresid_iteration_0: success - [ 4.68,-0.25] using coverages from [ 4.68,-0.25]
+minresid_iteration_0: success - [ 4.68,-0.55] using coverages from [ 4.68,-0.55]
+minresid_iteration_0: success - [ 4.68,-0.85] using coverages from [ 4.68,-0.85]
+minresid_iteration_0: success - [ 4.68,-1.15] using coverages from [ 4.68,-1.15]
+minresid_iteration_0: success - [ 4.68,-1.45] using coverages from [ 4.68,-1.45]
+minresid_iteration_0: success - [ 4.68,-1.75] using coverages from [ 4.68,-1.75]
+minresid_iteration_0: success - [ 4.68,-2.05] using coverages from [ 4.68,-2.05]
+minresid_iteration_0: success - [ 4.68,-2.35] using coverages from [ 4.68,-2.35]
+minresid_iteration_0: success - [ 4.68,-2.65] using coverages from [ 4.68,-2.65]
+minresid_iteration_0: success - [ 4.68,-2.95] using coverages from [ 4.68,-2.95]
+minresid_iteration_0: success - [ 4.68,-3.25] using coverages from [ 4.68,-3.25]
+minresid_iteration_0: success - [ 4.68,-3.55] using coverages from [ 4.68,-3.55]
+minresid_iteration_0: success - [ 4.68,-3.85] using coverages from [ 4.68,-3.85]
+minresid_iteration_0: success - [ 4.38, 1.86] using coverages from [ 4.38, 1.86]
+minresid_iteration_0: success - [ 4.38, 1.56] using coverages from [ 4.38, 1.56]
+minresid_iteration_0: success - [ 4.38, 1.26] using coverages from [ 4.38, 1.26]
+minresid_iteration_0: success - [ 4.38, 0.96] using coverages from [ 4.38, 0.96]
+minresid_iteration_0: success - [ 4.38, 0.66] using coverages from [ 4.38, 0.66]
+minresid_iteration_0: success - [ 4.38, 0.36] using coverages from [ 4.38, 0.36]
+minresid_iteration_0: success - [ 4.38, 0.05] using coverages from [ 4.38, 0.05]
+minresid_iteration_0: success - [ 4.38,-0.25] using coverages from [ 4.38,-0.25]
+minresid_iteration_0: success - [ 4.38,-0.55] using coverages from [ 4.38,-0.55]
+minresid_iteration_0: success - [ 4.38,-0.85] using coverages from [ 4.38,-0.85]
+minresid_iteration_0: success - [ 4.38,-1.15] using coverages from [ 4.38,-1.15]
+minresid_iteration_0: success - [ 4.38,-1.45] using coverages from [ 4.38,-1.45]
+minresid_iteration_0: success - [ 4.38,-1.75] using coverages from [ 4.38,-1.75]
+minresid_iteration_0: success - [ 4.38,-2.05] using coverages from [ 4.38,-2.05]
+minresid_iteration_0: success - [ 4.38,-2.35] using coverages from [ 4.38,-2.35]
+minresid_iteration_0: success - [ 4.38,-2.65] using coverages from [ 4.38,-2.65]
+minresid_iteration_0: success - [ 4.38,-2.95] using coverages from [ 4.38,-2.95]
+minresid_iteration_0: success - [ 4.38,-3.25] using coverages from [ 4.38,-3.25]
+minresid_iteration_0: success - [ 4.38,-3.55] using coverages from [ 4.38,-3.55]
+minresid_iteration_0: success - [ 4.38,-3.85] using coverages from [ 4.38,-3.85]
+minresid_iteration_0: success - [ 4.07, 1.86] using coverages from [ 4.07, 1.86]
+minresid_iteration_0: success - [ 4.07, 1.56] using coverages from [ 4.07, 1.56]
+minresid_iteration_0: success - [ 4.07, 1.26] using coverages from [ 4.07, 1.26]
+minresid_iteration_0: success - [ 4.07, 0.96] using coverages from [ 4.07, 0.96]
+minresid_iteration_0: success - [ 4.07, 0.66] using coverages from [ 4.07, 0.66]
+minresid_iteration_0: success - [ 4.07, 0.36] using coverages from [ 4.07, 0.36]
+minresid_iteration_0: success - [ 4.07, 0.05] using coverages from [ 4.07, 0.05]
+minresid_iteration_0: success - [ 4.07,-0.25] using coverages from [ 4.07,-0.25]
+minresid_iteration_0: success - [ 4.07,-0.55] using coverages from [ 4.07,-0.55]
+minresid_iteration_0: success - [ 4.07,-0.85] using coverages from [ 4.07,-0.85]
+minresid_iteration_0: success - [ 4.07,-1.15] using coverages from [ 4.07,-1.15]
+minresid_iteration_0: success - [ 4.07,-1.45] using coverages from [ 4.07,-1.45]
+minresid_iteration_0: success - [ 4.07,-1.75] using coverages from [ 4.07,-1.75]
+minresid_iteration_0: success - [ 4.07,-2.05] using coverages from [ 4.07,-2.05]
+minresid_iteration_0: success - [ 4.07,-2.35] using coverages from [ 4.07,-2.35]
+minresid_iteration_0: success - [ 4.07,-2.65] using coverages from [ 4.07,-2.65]
+minresid_iteration_0: success - [ 4.07,-2.95] using coverages from [ 4.07,-2.95]
+minresid_iteration_0: success - [ 4.07,-3.25] using coverages from [ 4.07,-3.25]
+minresid_iteration_0: success - [ 4.07,-3.55] using coverages from [ 4.07,-3.55]
+minresid_iteration_0: success - [ 4.07,-3.85] using coverages from [ 4.07,-3.85]
+minresid_iteration_0: success - [ 3.77, 1.86] using coverages from [ 3.77, 1.86]
+minresid_iteration_0: success - [ 3.77, 1.56] using coverages from [ 3.77, 1.56]
+minresid_iteration_0: success - [ 3.77, 1.26] using coverages from [ 3.77, 1.26]
+minresid_iteration_0: success - [ 3.77, 0.96] using coverages from [ 3.77, 0.96]
+minresid_iteration_0: success - [ 3.77, 0.66] using coverages from [ 3.77, 0.66]
+minresid_iteration_0: success - [ 3.77, 0.36] using coverages from [ 3.77, 0.36]
+minresid_iteration_0: success - [ 3.77, 0.05] using coverages from [ 3.77, 0.05]
+minresid_iteration_0: success - [ 3.77,-0.25] using coverages from [ 3.77,-0.25]
+minresid_iteration_0: success - [ 3.77,-0.55] using coverages from [ 3.77,-0.55]
+minresid_iteration_0: success - [ 3.77,-0.85] using coverages from [ 3.77,-0.85]
+minresid_iteration_0: success - [ 3.77,-1.15] using coverages from [ 3.77,-1.15]
+minresid_iteration_0: success - [ 3.77,-1.45] using coverages from [ 3.77,-1.45]
+minresid_iteration_0: success - [ 3.77,-1.75] using coverages from [ 3.77,-1.75]
+minresid_iteration_0: success - [ 3.77,-2.05] using coverages from [ 3.77,-2.05]
+minresid_iteration_0: success - [ 3.77,-2.35] using coverages from [ 3.77,-2.35]
+minresid_iteration_0: success - [ 3.77,-2.65] using coverages from [ 3.77,-2.65]
+minresid_iteration_0: success - [ 3.77,-2.95] using coverages from [ 3.77,-2.95]
+minresid_iteration_0: success - [ 3.77,-3.25] using coverages from [ 3.77,-3.25]
+minresid_iteration_0: success - [ 3.77,-3.55] using coverages from [ 3.77,-3.55]
+minresid_iteration_0: success - [ 3.77,-3.85] using coverages from [ 3.77,-3.85]
+minresid_iteration_0: success - [ 3.46, 1.86] using coverages from [ 3.46, 1.86]
+minresid_iteration_0: success - [ 3.46, 1.56] using coverages from [ 3.46, 1.56]
+minresid_iteration_0: success - [ 3.46, 1.26] using coverages from [ 3.46, 1.26]
+minresid_iteration_0: success - [ 3.46, 0.96] using coverages from [ 3.46, 0.96]
+minresid_iteration_0: success - [ 3.46, 0.66] using coverages from [ 3.46, 0.66]
+minresid_iteration_0: success - [ 3.46, 0.36] using coverages from [ 3.46, 0.36]
+minresid_iteration_0: success - [ 3.46, 0.05] using coverages from [ 3.46, 0.05]
+minresid_iteration_0: success - [ 3.46,-0.25] using coverages from [ 3.46,-0.25]
+minresid_iteration_0: success - [ 3.46,-0.55] using coverages from [ 3.46,-0.55]
+minresid_iteration_0: success - [ 3.46,-0.85] using coverages from [ 3.46,-0.85]
+minresid_iteration_0: success - [ 3.46,-1.15] using coverages from [ 3.46,-1.15]
+minresid_iteration_0: success - [ 3.46,-1.45] using coverages from [ 3.46,-1.45]
+minresid_iteration_0: success - [ 3.46,-1.75] using coverages from [ 3.46,-1.75]
+minresid_iteration_0: success - [ 3.46,-2.05] using coverages from [ 3.46,-2.05]
+minresid_iteration_0: success - [ 3.46,-2.35] using coverages from [ 3.46,-2.35]
+minresid_iteration_0: success - [ 3.46,-2.65] using coverages from [ 3.46,-2.65]
+minresid_iteration_0: success - [ 3.46,-2.95] using coverages from [ 3.46,-2.95]
+minresid_iteration_0: success - [ 3.46,-3.25] using coverages from [ 3.46,-3.25]
+minresid_iteration_0: success - [ 3.46,-3.55] using coverages from [ 3.46,-3.55]
+minresid_iteration_0: success - [ 3.46,-3.85] using coverages from [ 3.46,-3.85]
+minresid_iteration_0: success - [ 3.16, 1.86] using coverages from [ 3.16, 1.86]
+minresid_iteration_0: success - [ 3.16, 1.56] using coverages from [ 3.16, 1.56]
+minresid_iteration_0: success - [ 3.16, 1.26] using coverages from [ 3.16, 1.26]
+minresid_iteration_0: success - [ 3.16, 0.96] using coverages from [ 3.16, 0.96]
+minresid_iteration_0: success - [ 3.16, 0.66] using coverages from [ 3.16, 0.66]
+minresid_iteration_0: success - [ 3.16, 0.36] using coverages from [ 3.16, 0.36]
+minresid_iteration_0: success - [ 3.16, 0.05] using coverages from [ 3.16, 0.05]
+minresid_iteration_0: success - [ 3.16,-0.25] using coverages from [ 3.16,-0.25]
+minresid_iteration_0: success - [ 3.16,-0.55] using coverages from [ 3.16,-0.55]
+minresid_iteration_0: success - [ 3.16,-0.85] using coverages from [ 3.16,-0.85]
+minresid_iteration_0: success - [ 3.16,-1.15] using coverages from [ 3.16,-1.15]
+minresid_iteration_0: success - [ 3.16,-1.45] using coverages from [ 3.16,-1.45]
+minresid_iteration_0: success - [ 3.16,-1.75] using coverages from [ 3.16,-1.75]
+minresid_iteration_0: success - [ 3.16,-2.05] using coverages from [ 3.16,-2.05]
+minresid_iteration_0: success - [ 3.16,-2.35] using coverages from [ 3.16,-2.35]
+minresid_iteration_0: success - [ 3.16,-2.65] using coverages from [ 3.16,-2.65]
+minresid_iteration_0: success - [ 3.16,-2.95] using coverages from [ 3.16,-2.95]
+minresid_iteration_0: success - [ 3.16,-3.25] using coverages from [ 3.16,-3.25]
+minresid_iteration_0: success - [ 3.16,-3.55] using coverages from [ 3.16,-3.55]
+minresid_iteration_0: success - [ 3.16,-3.85] using coverages from [ 3.16,-3.85]
+minresid_iteration_0: success - [ 2.85, 1.86] using coverages from [ 2.85, 1.86]
+minresid_iteration_0: success - [ 2.85, 1.56] using coverages from [ 2.85, 1.56]
+minresid_iteration_0: success - [ 2.85, 1.26] using coverages from [ 2.85, 1.26]
+minresid_iteration_0: success - [ 2.85, 0.96] using coverages from [ 2.85, 0.96]
+minresid_iteration_0: success - [ 2.85, 0.66] using coverages from [ 2.85, 0.66]
+minresid_iteration_0: success - [ 2.85, 0.36] using coverages from [ 2.85, 0.36]
+minresid_iteration_0: success - [ 2.85, 0.05] using coverages from [ 2.85, 0.05]
+minresid_iteration_0: success - [ 2.85,-0.25] using coverages from [ 2.85,-0.25]
+minresid_iteration_0: success - [ 2.85,-0.55] using coverages from [ 2.85,-0.55]
+minresid_iteration_0: success - [ 2.85,-0.85] using coverages from [ 2.85,-0.85]
+minresid_iteration_0: success - [ 2.85,-1.15] using coverages from [ 2.85,-1.15]
+minresid_iteration_0: success - [ 2.85,-1.45] using coverages from [ 2.85,-1.45]
+minresid_iteration_0: success - [ 2.85,-1.75] using coverages from [ 2.85,-1.75]
+minresid_iteration_0: success - [ 2.85,-2.05] using coverages from [ 2.85,-2.05]
+minresid_iteration_0: success - [ 2.85,-2.35] using coverages from [ 2.85,-2.35]
+minresid_iteration_0: success - [ 2.85,-2.65] using coverages from [ 2.85,-2.65]
+minresid_iteration_0: success - [ 2.85,-2.95] using coverages from [ 2.85,-2.95]
+minresid_iteration_0: success - [ 2.85,-3.25] using coverages from [ 2.85,-3.25]
+minresid_iteration_0: success - [ 2.85,-3.55] using coverages from [ 2.85,-3.55]
+minresid_iteration_0: success - [ 2.85,-3.85] using coverages from [ 2.85,-3.85]
+minresid_iteration_0: success - [ 2.55, 1.86] using coverages from [ 2.55, 1.86]
+minresid_iteration_0: success - [ 2.55, 1.56] using coverages from [ 2.55, 1.56]
+minresid_iteration_0: success - [ 2.55, 1.26] using coverages from [ 2.55, 1.26]
+minresid_iteration_0: success - [ 2.55, 0.96] using coverages from [ 2.55, 0.96]
+minresid_iteration_0: success - [ 2.55, 0.66] using coverages from [ 2.55, 0.66]
+minresid_iteration_0: success - [ 2.55, 0.36] using coverages from [ 2.55, 0.36]
+minresid_iteration_0: success - [ 2.55, 0.05] using coverages from [ 2.55, 0.05]
+minresid_iteration_0: success - [ 2.55,-0.25] using coverages from [ 2.55,-0.25]
+minresid_iteration_0: success - [ 2.55,-0.55] using coverages from [ 2.55,-0.55]
+minresid_iteration_0: success - [ 2.55,-0.85] using coverages from [ 2.55,-0.85]
+minresid_iteration_0: success - [ 2.55,-1.15] using coverages from [ 2.55,-1.15]
+minresid_iteration_0: success - [ 2.55,-1.45] using coverages from [ 2.55,-1.45]
+minresid_iteration_0: success - [ 2.55,-1.75] using coverages from [ 2.55,-1.75]
+minresid_iteration_0: success - [ 2.55,-2.05] using coverages from [ 2.55,-2.05]
+minresid_iteration_0: success - [ 2.55,-2.35] using coverages from [ 2.55,-2.35]
+minresid_iteration_0: success - [ 2.55,-2.65] using coverages from [ 2.55,-2.65]
+minresid_iteration_0: success - [ 2.55,-2.95] using coverages from [ 2.55,-2.95]
+minresid_iteration_0: success - [ 2.55,-3.25] using coverages from [ 2.55,-3.25]
+minresid_iteration_0: success - [ 2.55,-3.55] using coverages from [ 2.55,-3.55]
+minresid_iteration_0: success - [ 2.55,-3.85] using coverages from [ 2.55,-3.85]
+minresid_iteration_0: success - [ 2.24, 1.86] using coverages from [ 2.24, 1.86]
+minresid_iteration_0: success - [ 2.24, 1.56] using coverages from [ 2.24, 1.56]
+minresid_iteration_0: success - [ 2.24, 1.26] using coverages from [ 2.24, 1.26]
+minresid_iteration_0: success - [ 2.24, 0.96] using coverages from [ 2.24, 0.96]
+minresid_iteration_0: success - [ 2.24, 0.66] using coverages from [ 2.24, 0.66]
+minresid_iteration_0: success - [ 2.24, 0.36] using coverages from [ 2.24, 0.36]
+minresid_iteration_0: success - [ 2.24, 0.05] using coverages from [ 2.24, 0.05]
+minresid_iteration_0: success - [ 2.24,-0.25] using coverages from [ 2.24,-0.25]
+minresid_iteration_0: success - [ 2.24,-0.55] using coverages from [ 2.24,-0.55]
+minresid_iteration_0: success - [ 2.24,-0.85] using coverages from [ 2.24,-0.85]
+minresid_iteration_0: success - [ 2.24,-1.15] using coverages from [ 2.24,-1.15]
+minresid_iteration_0: success - [ 2.24,-1.45] using coverages from [ 2.24,-1.45]
+minresid_iteration_0: success - [ 2.24,-1.75] using coverages from [ 2.24,-1.75]
+minresid_iteration_0: success - [ 2.24,-2.05] using coverages from [ 2.24,-2.05]
+minresid_iteration_0: success - [ 2.24,-2.35] using coverages from [ 2.24,-2.35]
+minresid_iteration_0: success - [ 2.24,-2.65] using coverages from [ 2.24,-2.65]
+minresid_iteration_0: success - [ 2.24,-2.95] using coverages from [ 2.24,-2.95]
+minresid_iteration_0: success - [ 2.24,-3.25] using coverages from [ 2.24,-3.25]
+minresid_iteration_0: success - [ 2.24,-3.55] using coverages from [ 2.24,-3.55]
+minresid_iteration_0: success - [ 2.24,-3.85] using coverages from [ 2.24,-3.85]
+minresid_iteration_0: success - [ 1.94, 1.86] using coverages from [ 1.94, 1.86]
+minresid_iteration_0: success - [ 1.94, 1.56] using coverages from [ 1.94, 1.56]
+minresid_iteration_0: success - [ 1.94, 1.26] using coverages from [ 1.94, 1.26]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 8.932055292356231e-08)
+minresid_iteration_0: fail - [ 1.94, 0.96] using coverages from [ 1.94, 0.96]; initial residual was 4.2128011869218674e+26 (residual = 8.932055292356231e-08)
+minresid_iteration_1: success - [ 1.94, 0.96] using coverages from [ 1.94, 1.26]
+minresid_iteration_0: success - [ 1.94, 0.66] using coverages from [ 1.94, 0.66]
+minresid_iteration_0: success - [ 1.94, 0.36] using coverages from [ 1.94, 0.36]
+minresid_iteration_0: success - [ 1.94, 0.05] using coverages from [ 1.94, 0.05]
+minresid_iteration_0: success - [ 1.94,-0.25] using coverages from [ 1.94,-0.25]
+minresid_iteration_0: success - [ 1.94,-0.55] using coverages from [ 1.94,-0.55]
+minresid_iteration_0: success - [ 1.94,-0.85] using coverages from [ 1.94,-0.85]
+minresid_iteration_0: success - [ 1.94,-1.15] using coverages from [ 1.94,-1.15]
+minresid_iteration_0: success - [ 1.94,-1.45] using coverages from [ 1.94,-1.45]
+minresid_iteration_0: success - [ 1.94,-1.75] using coverages from [ 1.94,-1.75]
+minresid_iteration_0: success - [ 1.94,-2.05] using coverages from [ 1.94,-2.05]
+minresid_iteration_0: success - [ 1.94,-2.35] using coverages from [ 1.94,-2.35]
+minresid_iteration_0: success - [ 1.94,-2.65] using coverages from [ 1.94,-2.65]
+minresid_iteration_0: success - [ 1.94,-2.95] using coverages from [ 1.94,-2.95]
+minresid_iteration_0: success - [ 1.94,-3.25] using coverages from [ 1.94,-3.25]
+minresid_iteration_0: success - [ 1.94,-3.55] using coverages from [ 1.94,-3.55]
+minresid_iteration_0: success - [ 1.94,-3.85] using coverages from [ 1.94,-3.85]
+minresid_iteration_0: success - [ 1.63, 1.86] using coverages from [ 1.63, 1.86]
+minresid_iteration_0: success - [ 1.63, 1.56] using coverages from [ 1.63, 1.56]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.0174111860145179e-07)
+minresid_iteration_0: fail - [ 1.63, 1.26] using coverages from [ 1.63, 1.26]; initial residual was 1.1349264698563791e+27 (residual = 1.0174111860145179e-07)
+minresid_iteration_1: success - [ 1.63, 1.26] using coverages from [ 1.63, 1.56]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.271184138977631e-08)
+minresid_iteration_0: fail - [ 1.63, 0.96] using coverages from [ 1.63, 0.96]; initial residual was 5.575323172039855e+26 (residual = 1.271184138977631e-08)
+minresid_iteration_1: success - [ 1.63, 0.96] using coverages from [ 1.63, 1.26]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.5882556997610924e-09)
+minresid_iteration_0: fail - [ 1.63, 0.66] using coverages from [ 1.63, 0.66]; initial residual was 3.588239694473858e+26 (residual = 1.5882556997610924e-09)
+minresid_iteration_1: success - [ 1.63, 0.66] using coverages from [ 1.63, 0.96]
+minresid_iteration_0: success - [ 1.63, 0.36] using coverages from [ 1.63, 0.36]
+minresid_iteration_0: success - [ 1.63, 0.05] using coverages from [ 1.63, 0.05]
+minresid_iteration_0: success - [ 1.63,-0.25] using coverages from [ 1.63,-0.25]
+minresid_iteration_0: success - [ 1.63,-0.55] using coverages from [ 1.63,-0.55]
+minresid_iteration_0: success - [ 1.63,-0.85] using coverages from [ 1.63,-0.85]
+minresid_iteration_0: success - [ 1.63,-1.15] using coverages from [ 1.63,-1.15]
+minresid_iteration_0: success - [ 1.63,-1.45] using coverages from [ 1.63,-1.45]
+minresid_iteration_0: success - [ 1.63,-1.75] using coverages from [ 1.63,-1.75]
+minresid_iteration_0: success - [ 1.63,-2.05] using coverages from [ 1.63,-2.05]
+minresid_iteration_0: success - [ 1.63,-2.35] using coverages from [ 1.63,-2.35]
+minresid_iteration_0: success - [ 1.63,-2.65] using coverages from [ 1.63,-2.65]
+minresid_iteration_0: success - [ 1.63,-2.95] using coverages from [ 1.63,-2.95]
+minresid_iteration_0: success - [ 1.63,-3.25] using coverages from [ 1.63,-3.25]
+minresid_iteration_0: success - [ 1.63,-3.55] using coverages from [ 1.63,-3.55]
+minresid_iteration_0: success - [ 1.63,-3.85] using coverages from [ 1.63,-3.85]
+minresid_iteration_0: success - [ 1.33, 1.86] using coverages from [ 1.33, 1.86]
+minresid_iteration_0: success - [ 1.33, 1.56] using coverages from [ 1.33, 1.56]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.4479500183869603e-08)
+minresid_iteration_0: fail - [ 1.33, 1.26] using coverages from [ 1.33, 1.26]; initial residual was 1.384993737197902e+27 (residual = 1.4479500183869603e-08)
+minresid_iteration_1: success - [ 1.33, 1.26] using coverages from [ 1.33, 1.56]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.8091123065159141e-09)
+minresid_iteration_0: fail - [ 1.33, 0.96] using coverages from [ 1.33, 0.96]; initial residual was 6.532505691516794e+26 (residual = 1.8091123065159141e-09)
+minresid_iteration_1: success - [ 1.33, 0.96] using coverages from [ 1.33, 1.26]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.260359332868051e-10)
+minresid_iteration_0: fail - [ 1.33, 0.66] using coverages from [ 1.33, 0.66]; initial residual was 3.977201340645315e+26 (residual = 2.260359332868051e-10)
+minresid_iteration_1: success - [ 1.33, 0.66] using coverages from [ 1.33, 0.96]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.8241609408557506e-11)
+minresid_iteration_0: fail - [ 1.33, 0.36] using coverages from [ 1.33, 0.36]; initial residual was 3.0896311198855462e+26 (residual = 2.8241609408557506e-11)
+minresid_iteration_1: success - [ 1.33, 0.36] using coverages from [ 1.33, 0.66]
+minresid_iteration_0: success - [ 1.33, 0.05] using coverages from [ 1.33, 0.05]
+minresid_iteration_0: success - [ 1.33,-0.25] using coverages from [ 1.33,-0.25]
+minresid_iteration_0: success - [ 1.33,-0.55] using coverages from [ 1.33,-0.55]
+minresid_iteration_0: success - [ 1.33,-0.85] using coverages from [ 1.33,-0.85]
+minresid_iteration_0: success - [ 1.33,-1.15] using coverages from [ 1.33,-1.15]
+minresid_iteration_0: success - [ 1.33,-1.45] using coverages from [ 1.33,-1.45]
+minresid_iteration_0: success - [ 1.33,-1.75] using coverages from [ 1.33,-1.75]
+minresid_iteration_0: success - [ 1.33,-2.05] using coverages from [ 1.33,-2.05]
+minresid_iteration_0: success - [ 1.33,-2.35] using coverages from [ 1.33,-2.35]
+minresid_iteration_0: success - [ 1.33,-2.65] using coverages from [ 1.33,-2.65]
+minresid_iteration_0: success - [ 1.33,-2.95] using coverages from [ 1.33,-2.95]
+minresid_iteration_0: success - [ 1.33,-3.25] using coverages from [ 1.33,-3.25]
+minresid_iteration_0: success - [ 1.33,-3.55] using coverages from [ 1.33,-3.55]
+minresid_iteration_0: success - [ 1.33,-3.85] using coverages from [ 1.33,-3.85]
+minresid_iteration_0: success - [ 1.02, 1.86] using coverages from [ 1.02, 1.86]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.6492962675203144e-08)
+minresid_iteration_0: fail - [ 1.02, 1.56] using coverages from [ 1.02, 1.56]; initial residual was 4.276830024023673e+27 (residual = 1.6492962675203144e-08)
+minresid_iteration_1: success - [ 1.02, 1.56] using coverages from [ 1.02, 1.86]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.06068036656805e-09)
+minresid_iteration_0: fail - [ 1.02, 1.26] using coverages from [ 1.02, 1.26]; initial residual was 1.6488947897058777e+27 (residual = 2.06068036656805e-09)
+minresid_iteration_1: success - [ 1.02, 1.26] using coverages from [ 1.02, 1.56]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.5746760341265366e-10)
+minresid_iteration_0: fail - [ 1.02, 0.96] using coverages from [ 1.02, 0.96]; initial residual was 7.303721945907456e+26 (residual = 2.5746760341265366e-10)
+minresid_iteration_1: success - [ 1.02, 0.96] using coverages from [ 1.02, 1.26]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 3.2168776818822794e-11)
+minresid_iteration_0: fail - [ 1.02, 0.66] using coverages from [ 1.02, 0.66]; initial residual was 4.092836992316668e+26 (residual = 3.2168776818822794e-11)
+minresid_iteration_1: success - [ 1.02, 0.66] using coverages from [ 1.02, 0.96]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 4.019263737661918e-12)
+minresid_iteration_0: fail - [ 1.02, 0.36] using coverages from [ 1.02, 0.36]; initial residual was 2.9699237417492206e+26 (residual = 4.019263737661918e-12)
+minresid_iteration_1: success - [ 1.02, 0.36] using coverages from [ 1.02, 0.66]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 5.021789011086099e-13)
+minresid_iteration_0: fail - [ 1.02, 0.05] using coverages from [ 1.02, 0.05]; initial residual was 2.5734493898748134e+26 (residual = 5.021789011086099e-13)
+minresid_iteration_1: success - [ 1.02, 0.05] using coverages from [ 1.02, 0.36]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 6.274374243113072e-14)
+minresid_iteration_0: fail - [ 1.02,-0.25] using coverages from [ 1.02,-0.25]; initial residual was 2.4256614035738703e+26 (residual = 6.274374243113072e-14)
+minresid_iteration_1: success - [ 1.02,-0.25] using coverages from [ 1.02, 0.05]
+minresid_iteration_0: success - [ 1.02,-0.55] using coverages from [ 1.02,-0.55]
+minresid_iteration_0: success - [ 1.02,-0.85] using coverages from [ 1.02,-0.85]
+minresid_iteration_0: success - [ 1.02,-1.15] using coverages from [ 1.02,-1.15]
+minresid_iteration_0: success - [ 1.02,-1.45] using coverages from [ 1.02,-1.45]
+minresid_iteration_0: success - [ 1.02,-1.75] using coverages from [ 1.02,-1.75]
+minresid_iteration_0: success - [ 1.02,-2.05] using coverages from [ 1.02,-2.05]
+minresid_iteration_0: success - [ 1.02,-2.35] using coverages from [ 1.02,-2.35]
+minresid_iteration_0: success - [ 1.02,-2.65] using coverages from [ 1.02,-2.65]
+minresid_iteration_0: success - [ 1.02,-2.95] using coverages from [ 1.02,-2.95]
+minresid_iteration_0: success - [ 1.02,-3.25] using coverages from [ 1.02,-3.25]
+minresid_iteration_0: success - [ 1.02,-3.55] using coverages from [ 1.02,-3.55]
+minresid_iteration_0: success - [ 1.02,-3.85] using coverages from [ 1.02,-3.85]
+minresid_iteration_0: success - [ 0.72, 1.86] using coverages from [ 0.72, 1.86]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.347230494129386e-09)
+minresid_iteration_0: fail - [ 0.72, 1.56] using coverages from [ 0.72, 1.56]; initial residual was 5.187445264838523e+27 (residual = 2.347230494129386e-09)
+minresid_iteration_1: success - [ 0.72, 1.56] using coverages from [ 0.72, 1.86]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.9327003827726013e-10)
+minresid_iteration_0: fail - [ 0.72, 1.26] using coverages from [ 0.72, 1.26]; initial residual was 1.9140403685345907e+27 (residual = 2.9327003827726013e-10)
+minresid_iteration_1: success - [ 0.72, 1.26] using coverages from [ 0.72, 1.56]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 3.664204072256825e-11)
+minresid_iteration_0: fail - [ 0.72, 0.96] using coverages from [ 0.72, 0.96]; initial residual was 7.757040469390339e+26 (residual = 3.664204072256825e-11)
+minresid_iteration_1: success - [ 0.72, 0.96] using coverages from [ 0.72, 1.26]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 4.578166785128615e-12)
+minresid_iteration_0: fail - [ 0.72, 0.66] using coverages from [ 0.72, 0.66]; initial residual was 3.8093488514918624e+26 (residual = 4.578166785128615e-12)
+minresid_iteration_1: success - [ 0.72, 0.66] using coverages from [ 0.72, 0.96]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 5.720099290088466e-13)
+minresid_iteration_0: fail - [ 0.72, 0.36] using coverages from [ 0.72, 0.36]; initial residual was 2.4476835673294058e+26 (residual = 5.720099290088466e-13)
+minresid_iteration_1: success - [ 0.72, 0.36] using coverages from [ 0.72, 0.66]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 7.146864110489451e-14)
+minresid_iteration_0: fail - [ 0.72, 0.05] using coverages from [ 0.72, 0.05]; initial residual was 1.972867768900885e+26 (residual = 7.146864110489451e-14)
+minresid_iteration_1: success - [ 0.72, 0.05] using coverages from [ 0.72, 0.36]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 8.929506993402318e-15)
+minresid_iteration_0: fail - [ 0.72,-0.25] using coverages from [ 0.72,-0.25]; initial residual was 1.794161538338088e+26 (residual = 8.929506993402318e-15)
+minresid_iteration_1: success - [ 0.72,-0.25] using coverages from [ 0.72, 0.05]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.1156794632235238e-15)
+minresid_iteration_0: fail - [ 0.72,-0.55] using coverages from [ 0.72,-0.55]; initial residual was 1.6385398951545225e+26 (residual = 1.1156794632235238e-15)
+minresid_iteration_1: success - [ 0.72,-0.55] using coverages from [ 0.72,-0.25]
+minresid_iteration_0: success - [ 0.72,-0.85] using coverages from [ 0.72,-0.85]
+minresid_iteration_0: success - [ 0.72,-1.15] using coverages from [ 0.72,-1.15]
+minresid_iteration_0: success - [ 0.72,-1.45] using coverages from [ 0.72,-1.45]
+minresid_iteration_0: success - [ 0.72,-1.75] using coverages from [ 0.72,-1.75]
+minresid_iteration_0: success - [ 0.72,-2.05] using coverages from [ 0.72,-2.05]
+minresid_iteration_0: success - [ 0.72,-2.35] using coverages from [ 0.72,-2.35]
+minresid_iteration_0: success - [ 0.72,-2.65] using coverages from [ 0.72,-2.65]
+minresid_iteration_0: success - [ 0.72,-2.95] using coverages from [ 0.72,-2.95]
+minresid_iteration_0: success - [ 0.72,-3.25] using coverages from [ 0.72,-3.25]
+minresid_iteration_0: success - [ 0.72,-3.55] using coverages from [ 0.72,-3.55]
+minresid_iteration_0: success - [ 0.72,-3.85] using coverages from [ 0.72,-3.85]
+minresid_iteration_0: success - [ 0.42, 1.86] using coverages from [ 0.42, 1.86]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 3.3405101927831386e-10)
+minresid_iteration_0: fail - [ 0.42, 1.56] using coverages from [ 0.42, 1.56]; initial residual was 6.151685515789331e+27 (residual = 3.3405101927831386e-10)
+minresid_iteration_1: success - [ 0.42, 1.56] using coverages from [ 0.42, 1.86]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 4.173733915579643e-11)
+minresid_iteration_0: fail - [ 0.42, 1.26] using coverages from [ 0.42, 1.26]; initial residual was 2.1247495557732618e+27 (residual = 4.173733915579643e-11)
+minresid_iteration_1: success - [ 0.42, 1.26] using coverages from [ 0.42, 1.56]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 5.2147886977548306e-12)
+minresid_iteration_0: fail - [ 0.42, 0.96] using coverages from [ 0.42, 0.96]; initial residual was 7.469657650834285e+26 (residual = 5.2147886977548306e-12)
+minresid_iteration_1: success - [ 0.42, 0.96] using coverages from [ 0.42, 1.26]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 6.515513856961819e-13)
+minresid_iteration_0: fail - [ 0.42, 0.66] using coverages from [ 0.42, 0.66]; initial residual was 2.854066625724033e+26 (residual = 6.515513856961819e-13)
+minresid_iteration_1: success - [ 0.42, 0.66] using coverages from [ 0.42, 0.96]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 8.140678995975426e-14)
+minresid_iteration_0: fail - [ 0.42, 0.36] using coverages from [ 0.42, 0.36]; initial residual was 1.3744732718601157e+26 (residual = 8.140678995975426e-14)
+minresid_iteration_1: success - [ 0.42, 0.36] using coverages from [ 0.42, 0.66]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.0171209204735757e-14)
+minresid_iteration_0: fail - [ 0.42, 0.05] using coverages from [ 0.42, 0.05]; initial residual was 9.398187826796792e+25 (residual = 1.0171209204735757e-14)
+minresid_iteration_1: success - [ 0.42, 0.05] using coverages from [ 0.42, 0.36]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.2708214724797493e-15)
+minresid_iteration_0: fail - [ 0.42,-0.25] using coverages from [ 0.42,-0.25]; initial residual was 7.866088689797816e+25 (residual = 1.2708214724797493e-15)
+minresid_iteration_1: success - [ 0.42,-0.25] using coverages from [ 0.42, 0.05]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.5878025733298295e-16)
+minresid_iteration_0: fail - [ 0.42,-0.55] using coverages from [ 0.42,-0.55]; initial residual was 1.6732075501227287e+28 (residual = 1.5878025733298295e-16)
+minresid_iteration_1: success - [ 0.42,-0.55] using coverages from [ 0.42,-0.25]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.983848295349826e-17)
+minresid_iteration_0: fail - [ 0.42,-0.85] using coverages from [ 0.42,-0.85]; initial residual was 9.812647362024649e+29 (residual = 1.983848295349826e-17)
+minresid_iteration_1: success - [ 0.42,-0.85] using coverages from [ 0.42,-0.55]
+minresid_iteration_0: success - [ 0.42,-1.15] using coverages from [ 0.42,-1.15]
+minresid_iteration_0: success - [ 0.42,-1.45] using coverages from [ 0.42,-1.45]
+minresid_iteration_0: success - [ 0.42,-1.75] using coverages from [ 0.42,-1.75]
+minresid_iteration_0: success - [ 0.42,-2.05] using coverages from [ 0.42,-2.05]
+minresid_iteration_0: success - [ 0.42,-2.35] using coverages from [ 0.42,-2.35]
+minresid_iteration_0: success - [ 0.42,-2.65] using coverages from [ 0.42,-2.65]
+minresid_iteration_0: success - [ 0.42,-2.95] using coverages from [ 0.42,-2.95]
+minresid_iteration_0: success - [ 0.42,-3.25] using coverages from [ 0.42,-3.25]
+minresid_iteration_0: success - [ 0.42,-3.55] using coverages from [ 0.42,-3.55]
+minresid_iteration_0: success - [ 0.42,-3.85] using coverages from [ 0.42,-3.85]
+minresid_iteration_0: success - [ 0.11, 1.86] using coverages from [ 0.11, 1.86]
+minresid_iteration_0: success - [ 0.11, 1.56] using coverages from [ 0.11, 1.56]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 5.93993675603217e-12)
+minresid_iteration_0: fail - [ 0.11, 1.26] using coverages from [ 0.11, 1.26]; initial residual was 2.237845848768924e+27 (residual = 5.93993675603217e-12)
+minresid_iteration_1: success - [ 0.11, 1.26] using coverages from [ 0.11, 1.56]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 7.421535653030054e-13)
+minresid_iteration_0: fail - [ 0.11, 0.96] using coverages from [ 0.11, 0.96]; initial residual was 6.832448860351719e+26 (residual = 7.421535653030054e-13)
+minresid_iteration_1: success - [ 0.11, 0.96] using coverages from [ 0.11, 1.26]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 9.27268988062206e-14)
+minresid_iteration_0: fail - [ 0.11, 0.66] using coverages from [ 0.11, 0.66]; initial residual was 2.3543782792689415e+26 (residual = 9.27268988062206e-14)
+minresid_iteration_1: success - [ 0.11, 0.66] using coverages from [ 0.11, 0.96]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.1585577654280819e-14)
+minresid_iteration_0: fail - [ 0.11, 0.36] using coverages from [ 0.11, 0.36]; initial residual was 1.5455720145529901e+26 (residual = 1.1585577654280819e-14)
+minresid_iteration_1: success - [ 0.11, 0.36] using coverages from [ 0.11, 0.66]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.4475369209086755e-15)
+minresid_iteration_0: fail - [ 0.11, 0.05] using coverages from [ 0.11, 0.05]; initial residual was 1.9171989002456648e+26 (residual = 1.4475369209086755e-15)
+minresid_iteration_1: success - [ 0.11, 0.05] using coverages from [ 0.11, 0.36]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.808596170100855e-16)
+minresid_iteration_0: fail - [ 0.11,-0.25] using coverages from [ 0.11,-0.25]; initial residual was 2.112567468045253e+28 (residual = 1.808596170100855e-16)
+minresid_iteration_1: success - [ 0.11,-0.25] using coverages from [ 0.11, 0.05]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.259714456505906e-17)
+minresid_iteration_0: fail - [ 0.11,-0.55] using coverages from [ 0.11,-0.55]; initial residual was 1.1981473543980737e+31 (residual = 2.259714456505906e-17)
+minresid_iteration_1: success - [ 0.11,-0.55] using coverages from [ 0.11,-0.25]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.8233552129313585e-18)
+minresid_iteration_0: fail - [ 0.11,-0.85] using coverages from [ 0.11,-0.85]; initial residual was 1.494958235500321e+33 (residual = 2.8233552129313585e-18)
+minresid_iteration_1: success - [ 0.11,-0.85] using coverages from [ 0.11,-0.55]
+minresid_iteration_0: success - [ 0.11,-1.15] using coverages from [ 0.11,-1.15]
+minresid_iteration_0: success - [ 0.11,-1.45] using coverages from [ 0.11,-1.45]
+minresid_iteration_0: success - [ 0.11,-1.75] using coverages from [ 0.11,-1.75]
+minresid_iteration_0: success - [ 0.11,-2.05] using coverages from [ 0.11,-2.05]
+minresid_iteration_0: success - [ 0.11,-2.35] using coverages from [ 0.11,-2.35]
+minresid_iteration_0: success - [ 0.11,-2.65] using coverages from [ 0.11,-2.65]
+minresid_iteration_0: success - [ 0.11,-2.95] using coverages from [ 0.11,-2.95]
+minresid_iteration_0: success - [ 0.11,-3.25] using coverages from [ 0.11,-3.25]
+minresid_iteration_0: success - [ 0.11,-3.55] using coverages from [ 0.11,-3.55]
+minresid_iteration_0: success - [ 0.11,-3.85] using coverages from [ 0.11,-3.85]
+minresid_iteration_0: success - [-0.19, 1.86] using coverages from [-0.19, 1.86]
+minresid_iteration_0: success - [-0.19, 1.56] using coverages from [-0.19, 1.56]
+minresid_iteration_0: success - [-0.19, 1.26] using coverages from [-0.19, 1.26]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.0562113757918564e-13)
+minresid_iteration_0: fail - [-0.19, 0.96] using coverages from [-0.19, 0.96]; initial residual was 1.7124305404635143e+27 (residual = 1.0562113757918564e-13)
+minresid_iteration_1: success - [-0.19, 0.96] using coverages from [-0.19, 1.26]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.3196622631738898e-14)
+minresid_iteration_0: fail - [-0.19, 0.66] using coverages from [-0.19, 0.66]; initial residual was 1.7221375943613675e+27 (residual = 1.3196622631738898e-14)
+minresid_iteration_1: success - [-0.19, 0.66] using coverages from [-0.19, 0.96]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.6488257263273135e-15)
+minresid_iteration_0: fail - [-0.19, 0.36] using coverages from [-0.19, 0.36]; initial residual was 2.164678651179821e+27 (residual = 1.6488257263273135e-15)
+minresid_iteration_1: success - [-0.19, 0.36] using coverages from [-0.19, 0.66]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.0600924582478936e-16)
+minresid_iteration_0: fail - [-0.19, 0.05] using coverages from [-0.19, 0.05]; initial residual was 3.025002540283256e+28 (residual = 2.0600924582478936e-16)
+minresid_iteration_1: success - [-0.19, 0.05] using coverages from [-0.19, 0.36]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.5739414837874522e-17)
+minresid_iteration_0: fail - [-0.19,-0.25] using coverages from [-0.19,-0.25]; initial residual was 2.990252347021255e+31 (residual = 2.5739414837874522e-17)
+minresid_iteration_1: success - [-0.19,-0.25] using coverages from [-0.19, 0.05]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 3.2159599125936562e-18)
+minresid_iteration_0: fail - [-0.19,-0.55] using coverages from [-0.19,-0.55]; initial residual was 1.3848497804956965e+33 (residual = 3.2159599125936562e-18)
+minresid_iteration_1: success - [-0.19,-0.55] using coverages from [-0.19,-0.25]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 4.0181170491068396e-19)
+minresid_iteration_0: fail - [-0.19,-0.85] using coverages from [-0.19,-0.85]; initial residual was 4.017566657136608e+33 (residual = 4.0181170491068396e-19)
+minresid_iteration_1: success - [-0.19,-0.85] using coverages from [-0.19,-0.55]
+minresid_iteration_0: success - [-0.19,-1.15] using coverages from [-0.19,-1.15]
+minresid_iteration_0: success - [-0.19,-1.45] using coverages from [-0.19,-1.45]
+minresid_iteration_0: success - [-0.19,-1.75] using coverages from [-0.19,-1.75]
+minresid_iteration_0: success - [-0.19,-2.05] using coverages from [-0.19,-2.05]
+minresid_iteration_0: success - [-0.19,-2.35] using coverages from [-0.19,-2.35]
+minresid_iteration_0: success - [-0.19,-2.65] using coverages from [-0.19,-2.65]
+minresid_iteration_0: success - [-0.19,-2.95] using coverages from [-0.19,-2.95]
+minresid_iteration_0: success - [-0.19,-3.25] using coverages from [-0.19,-3.25]
+minresid_iteration_0: success - [-0.19,-3.55] using coverages from [-0.19,-3.55]
+minresid_iteration_0: success - [-0.19,-3.85] using coverages from [-0.19,-3.85]
+minresid_iteration_0: success - [-0.50, 1.86] using coverages from [-0.50, 1.86]
+minresid_iteration_0: success - [-0.50, 1.56] using coverages from [-0.50, 1.56]
+minresid_iteration_0: success - [-0.50, 1.26] using coverages from [-0.50, 1.26]
+minresid_iteration_0: success - [-0.50, 0.96] using coverages from [-0.50, 0.96]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 1.8781049633554406e-15)
+minresid_iteration_0: fail - [-0.50, 0.66] using coverages from [-0.50, 0.66]; initial residual was 1.615229242486371e+28 (residual = 1.8781049633554406e-15)
+minresid_iteration_1: success - [-0.50, 0.66] using coverages from [-0.50, 0.96]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.3465608335846034e-16)
+minresid_iteration_0: fail - [-0.50, 0.36] using coverages from [-0.50, 0.36]; initial residual was 5.923983794181137e+28 (residual = 2.3465608335846034e-16)
+minresid_iteration_1: success - [-0.50, 0.36] using coverages from [-0.50, 0.66]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 2.931863688744927e-17)
+minresid_iteration_0: fail - [-0.50, 0.05] using coverages from [-0.50, 0.05]; initial residual was 4.991394521518743e+31 (residual = 2.931863688744927e-17)
+minresid_iteration_1: success - [-0.50, 0.05] using coverages from [-0.50, 0.36]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 3.663158681571351e-18)
+minresid_iteration_0: fail - [-0.50,-0.25] using coverages from [-0.50,-0.25]; initial residual was 1.2819463308189958e+33 (residual = 3.663158681571351e-18)
+minresid_iteration_1: success - [-0.50,-0.25] using coverages from [-0.50, 0.05]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 4.576860642561547e-19)
+minresid_iteration_0: fail - [-0.50,-0.55] using coverages from [-0.50,-0.55]; initial residual was 3.7139383430120635e+33 (residual = 4.576860642561547e-19)
+minresid_iteration_1: success - [-0.50,-0.55] using coverages from [-0.50,-0.25]
+rootfinding_iteration_2: cancel - stationary point or singular jacobian (residual = 5.718467356276942e-20)
+minresid_iteration_0: fail - [-0.50,-0.85] using coverages from [-0.50,-0.85]; initial residual was 1.0632767822372255e+34 (residual = 5.718467356276942e-20)
+minresid_iteration_1: success - [-0.50,-0.85] using coverages from [-0.50,-0.55]
+minresid_iteration_0: success - [-0.50,-1.15] using coverages from [-0.50,-1.15]
+minresid_iteration_0: success - [-0.50,-1.45] using coverages from [-0.50,-1.45]
+minresid_iteration_0: success - [-0.50,-1.75] using coverages from [-0.50,-1.75]
+minresid_iteration_0: success - [-0.50,-2.05] using coverages from [-0.50,-2.05]
+minresid_iteration_0: success - [-0.50,-2.35] using coverages from [-0.50,-2.35]
+minresid_iteration_0: success - [-0.50,-2.65] using coverages from [-0.50,-2.65]
+minresid_iteration_0: success - [-0.50,-2.95] using coverages from [-0.50,-2.95]
+minresid_iteration_0: success - [-0.50,-3.25] using coverages from [-0.50,-3.25]
+minresid_iteration_0: success - [-0.50,-3.55] using coverages from [-0.50,-3.55]
+minresid_iteration_0: success - [-0.50,-3.85] using coverages from [-0.50,-3.85]
+mapper_iteration_1: status - 0 points do not have valid solution.
+header_evaluation: fail - could not save adsorbate_coefficient_matrix = array([[ 0.20433,  0.09948, -2.70466],
+       [ 0.     ,  0.2082 , -0.36153],
+       [ 0.09169,  0.10055, -0.38098],
+       [ 0.11252,  0.     ,  0.74922],
+       [ 0.25342,  0.02256, -0.56459],
+       [ 1.     ,  0.     ,  0.     ],
+       [ 0.     ,  1.     ,  0.     ]])
+
+
+header_evaluation: fail - could not save coefficient_matrix = array([[ 0.20433   ,  0.09948   , -2.70466   ],
+       [ 0.        ,  0.2082    , -0.36153   ],
+       [ 0.09169   ,  0.10055   , -0.38098   ],
+       [ 0.11252   ,  0.        ,  0.74922   ],
+       [ 0.25342   ,  0.02256   , -0.56459   ],
+       [ 1.        ,  0.        ,  0.        ],
+       [ 0.        ,  1.        ,  0.        ],
+       [ 0.1360011 ,  0.02645817,  0.84815361],
+       [ 0.21275109,  0.12200029, -0.492282  ]])
+
+
+header_evaluation: fail - could not save kBT = mpf('0.028708643150456998040645441960805328562855720520019531249999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998')
+
+
+header_evaluation: fail - could not save tolerance = mpf('1.0000000000000000199918998026028836196477607885341594201826030059365956992555434676176762886132929895827460748109118507985282705397496540222684360419612636083562831412787179427249289424690806658916305930004345786023014502507945e-100')
+
+
+header_evaluation: fail - could not save total_coefficient_dict = {'C6H12OHaOHb_s': array([ 0.20433,  0.09948, -2.70466]), 'C6H12_s': array([ 0.     ,  0.2082 , -0.36153]), 'H2O_s': array([ 0.09169,  0.10055, -0.38098]), 'HaOHb_s': array([0.11252, 0.     , 0.74922]), 'HaOOH_s': array([ 0.25342,  0.02256, -0.56459]), 'Ha_s': array([1., 0., 0.]), 'OH_s': array([0., 1., 0.]), 'HaO-Hb_s': array([0.09076, 0.     , 0.9301 ]), 'HaOOH-C6H12_s': array([ 0.33344,  0.27111, -0.64466])}
+
+
+header_evaluation: fail - could not save transition_state_coefficient_matrix = array([[ 0.1360011 ,  0.02645817,  0.84815361],
+       [ 0.21275109,  0.12200029, -0.492282  ]])
+
+
+header_evaluation: fail - could not save transition_state_scaling_matrix = array([[0.        , 0.        , 0.        , 0.97354183, 0.        ,
+        0.02645817, 0.02645817, 0.1187566 ],
+       [0.82845605, 0.17154395, 0.        , 0.        , 0.17154395,
+        0.        , 0.        , 1.90728022]])
+
+
+header_evaluation: fail - could not save adsorbate_coefficient_matrix = array([[ 0.20433,  0.09948, -2.70466],
+       [ 0.     ,  0.2082 , -0.36153],
+       [ 0.09169,  0.10055, -0.38098],
+       [ 0.11252,  0.     ,  0.74922],
+       [ 0.25342,  0.02256, -0.56459],
+       [ 1.     ,  0.     ,  0.     ],
+       [ 0.     ,  1.     ,  0.     ]])
+
+
+header_evaluation: fail - could not save coefficient_matrix = array([[ 0.20433   ,  0.09948   , -2.70466   ],
+       [ 0.        ,  0.2082    , -0.36153   ],
+       [ 0.09169   ,  0.10055   , -0.38098   ],
+       [ 0.11252   ,  0.        ,  0.74922   ],
+       [ 0.25342   ,  0.02256   , -0.56459   ],
+       [ 1.        ,  0.        ,  0.        ],
+       [ 0.        ,  1.        ,  0.        ],
+       [ 0.1360011 ,  0.02645817,  0.84815361],
+       [ 0.21275109,  0.12200029, -0.492282  ]])
+
+
+header_evaluation: fail - could not save kBT = mpf('0.028708643150456998040645441960805328562855720520019531249999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998')
+
+
+header_evaluation: fail - could not save tolerance = mpf('1.0000000000000000199918998026028836196477607885341594201826030059365956992555434676176762886132929895827460748109118507985282705397496540222684360419612636083562831412787179427249289424690806658916305930004345786023014502507945e-100')
+
+
+header_evaluation: fail - could not save total_coefficient_dict = {'C6H12OHaOHb_s': array([ 0.20433,  0.09948, -2.70466]), 'C6H12_s': array([ 0.     ,  0.2082 , -0.36153]), 'H2O_s': array([ 0.09169,  0.10055, -0.38098]), 'HaOHb_s': array([0.11252, 0.     , 0.74922]), 'HaOOH_s': array([ 0.25342,  0.02256, -0.56459]), 'Ha_s': array([1., 0., 0.]), 'OH_s': array([0., 1., 0.]), 'HaO-Hb_s': array([0.09076, 0.     , 0.9301 ]), 'HaOOH-C6H12_s': array([ 0.33344,  0.27111, -0.64466])}
+
+
+header_evaluation: fail - could not save transition_state_coefficient_matrix = array([[ 0.1360011 ,  0.02645817,  0.84815361],
+       [ 0.21275109,  0.12200029, -0.492282  ]])
+
+
+header_evaluation: fail - could not save transition_state_scaling_matrix = array([[0.        , 0.        , 0.        , 0.97354183, 0.        ,
+        0.02645817, 0.02645817, 0.1187566 ],
+       [0.82845605, 0.17154395, 0.        , 0.        , 0.17154395,
+        0.        , 0.        , 1.90728022]])
+
+
+header_evaluation: fail - could not save adsorbate_coefficient_matrix = array([[ 0.20433,  0.09948, -2.70466],
+       [ 0.     ,  0.2082 , -0.36153],
+       [ 0.09169,  0.10055, -0.38098],
+       [ 0.11252,  0.     ,  0.74922],
+       [ 0.25342,  0.02256, -0.56459],
+       [ 1.     ,  0.     ,  0.     ],
+       [ 0.     ,  1.     ,  0.     ]])
+
+
+header_evaluation: fail - could not save coefficient_matrix = array([[ 0.20433   ,  0.09948   , -2.70466   ],
+       [ 0.        ,  0.2082    , -0.36153   ],
+       [ 0.09169   ,  0.10055   , -0.38098   ],
+       [ 0.11252   ,  0.        ,  0.74922   ],
+       [ 0.25342   ,  0.02256   , -0.56459   ],
+       [ 1.        ,  0.        ,  0.        ],
+       [ 0.        ,  1.        ,  0.        ],
+       [ 0.1360011 ,  0.02645817,  0.84815361],
+       [ 0.21275109,  0.12200029, -0.492282  ]])
+
+
+header_evaluation: fail - could not save kBT = mpf('0.028708643150456998040645441960805328562855720520019531249999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998')
+
+
+header_evaluation: fail - could not save tolerance = mpf('1.0000000000000000199918998026028836196477607885341594201826030059365956992555434676176762886132929895827460748109118507985282705397496540222684360419612636083562831412787179427249289424690806658916305930004345786023014502507945e-100')
+
+
+header_evaluation: fail - could not save total_coefficient_dict = {'C6H12OHaOHb_s': array([ 0.20433,  0.09948, -2.70466]), 'C6H12_s': array([ 0.     ,  0.2082 , -0.36153]), 'H2O_s': array([ 0.09169,  0.10055, -0.38098]), 'HaOHb_s': array([0.11252, 0.     , 0.74922]), 'HaOOH_s': array([ 0.25342,  0.02256, -0.56459]), 'Ha_s': array([1., 0., 0.]), 'OH_s': array([0., 1., 0.]), 'HaO-Hb_s': array([0.09076, 0.     , 0.9301 ]), 'HaOOH-C6H12_s': array([ 0.33344,  0.27111, -0.64466])}
+
+
+header_evaluation: fail - could not save transition_state_coefficient_matrix = array([[ 0.1360011 ,  0.02645817,  0.84815361],
+       [ 0.21275109,  0.12200029, -0.492282  ]])
+
+
+header_evaluation: fail - could not save transition_state_scaling_matrix = array([[0.        , 0.        , 0.        , 0.97354183, 0.        ,
+        0.02645817, 0.02645817, 0.1187566 ],
+       [0.82845605, 0.17154395, 0.        , 0.        , 0.17154395,
+        0.        , 0.        , 1.90728022]])
+
+
+initial_evaluation: success - initial guess at point [ 5.29, 1.86]
+initial_evaluation: success - initial guess at point [ 5.29, 1.56]
+initial_evaluation: success - initial guess at point [ 5.29, 1.26]
+initial_evaluation: success - initial guess at point [ 5.29, 0.96]
+initial_evaluation: success - initial guess at point [ 5.29, 0.66]
+initial_evaluation: success - initial guess at point [ 5.29, 0.36]
+initial_evaluation: success - initial guess at point [ 5.29, 0.05]
+initial_evaluation: success - initial guess at point [ 5.29,-0.25]
+initial_evaluation: success - initial guess at point [ 5.29,-0.55]
+initial_evaluation: success - initial guess at point [ 5.29,-0.85]
+initial_evaluation: success - initial guess at point [ 5.29,-1.15]
+initial_evaluation: success - initial guess at point [ 5.29,-1.45]
+initial_evaluation: success - initial guess at point [ 5.29,-1.75]
+initial_evaluation: success - initial guess at point [ 5.29,-2.05]
+initial_evaluation: success - initial guess at point [ 5.29,-2.35]
+initial_evaluation: success - initial guess at point [ 5.29,-2.65]
+initial_evaluation: success - initial guess at point [ 5.29,-2.95]
+initial_evaluation: success - initial guess at point [ 5.29,-3.25]
+initial_evaluation: success - initial guess at point [ 5.29,-3.55]
+initial_evaluation: success - initial guess at point [ 5.29,-3.85]
+initial_evaluation: success - initial guess at point [ 4.99, 1.86]
+initial_evaluation: success - initial guess at point [ 4.99, 1.56]
+initial_evaluation: success - initial guess at point [ 4.99, 1.26]
+initial_evaluation: success - initial guess at point [ 4.99, 0.96]
+initial_evaluation: success - initial guess at point [ 4.99, 0.66]
+initial_evaluation: success - initial guess at point [ 4.99, 0.36]
+initial_evaluation: success - initial guess at point [ 4.99, 0.05]
+initial_evaluation: success - initial guess at point [ 4.99,-0.25]
+initial_evaluation: success - initial guess at point [ 4.99,-0.55]
+initial_evaluation: success - initial guess at point [ 4.99,-0.85]
+initial_evaluation: success - initial guess at point [ 4.99,-1.15]
+initial_evaluation: success - initial guess at point [ 4.99,-1.45]
+initial_evaluation: success - initial guess at point [ 4.99,-1.75]
+initial_evaluation: success - initial guess at point [ 4.99,-2.05]
+initial_evaluation: success - initial guess at point [ 4.99,-2.35]
+initial_evaluation: success - initial guess at point [ 4.99,-2.65]
+initial_evaluation: success - initial guess at point [ 4.99,-2.95]
+initial_evaluation: success - initial guess at point [ 4.99,-3.25]
+initial_evaluation: success - initial guess at point [ 4.99,-3.55]
+initial_evaluation: success - initial guess at point [ 4.99,-3.85]
+initial_evaluation: success - initial guess at point [ 4.68, 1.86]
+initial_evaluation: success - initial guess at point [ 4.68, 1.56]
+initial_evaluation: success - initial guess at point [ 4.68, 1.26]
+initial_evaluation: success - initial guess at point [ 4.68, 0.96]
+initial_evaluation: success - initial guess at point [ 4.68, 0.66]
+initial_evaluation: success - initial guess at point [ 4.68, 0.36]
+initial_evaluation: success - initial guess at point [ 4.68, 0.05]
+initial_evaluation: success - initial guess at point [ 4.68,-0.25]
+initial_evaluation: success - initial guess at point [ 4.68,-0.55]
+initial_evaluation: success - initial guess at point [ 4.68,-0.85]
+initial_evaluation: success - initial guess at point [ 4.68,-1.15]
+initial_evaluation: success - initial guess at point [ 4.68,-1.45]
+initial_evaluation: success - initial guess at point [ 4.68,-1.75]
+initial_evaluation: success - initial guess at point [ 4.68,-2.05]
+initial_evaluation: success - initial guess at point [ 4.68,-2.35]
+initial_evaluation: success - initial guess at point [ 4.68,-2.65]
+initial_evaluation: success - initial guess at point [ 4.68,-2.95]
+initial_evaluation: success - initial guess at point [ 4.68,-3.25]
+initial_evaluation: success - initial guess at point [ 4.68,-3.55]
+initial_evaluation: success - initial guess at point [ 4.68,-3.85]
+initial_evaluation: success - initial guess at point [ 4.38, 1.86]
+initial_evaluation: success - initial guess at point [ 4.38, 1.56]
+initial_evaluation: success - initial guess at point [ 4.38, 1.26]
+initial_evaluation: success - initial guess at point [ 4.38, 0.96]
+initial_evaluation: success - initial guess at point [ 4.38, 0.66]
+initial_evaluation: success - initial guess at point [ 4.38, 0.36]
+initial_evaluation: success - initial guess at point [ 4.38, 0.05]
+initial_evaluation: success - initial guess at point [ 4.38,-0.25]
+initial_evaluation: success - initial guess at point [ 4.38,-0.55]
+initial_evaluation: success - initial guess at point [ 4.38,-0.85]
+initial_evaluation: success - initial guess at point [ 4.38,-1.15]
+initial_evaluation: success - initial guess at point [ 4.38,-1.45]
+initial_evaluation: success - initial guess at point [ 4.38,-1.75]
+initial_evaluation: success - initial guess at point [ 4.38,-2.05]
+initial_evaluation: success - initial guess at point [ 4.38,-2.35]
+initial_evaluation: success - initial guess at point [ 4.38,-2.65]
+initial_evaluation: success - initial guess at point [ 4.38,-2.95]
+initial_evaluation: success - initial guess at point [ 4.38,-3.25]
+initial_evaluation: success - initial guess at point [ 4.38,-3.55]
+initial_evaluation: success - initial guess at point [ 4.38,-3.85]
+initial_evaluation: success - initial guess at point [ 4.07, 1.86]
+initial_evaluation: success - initial guess at point [ 4.07, 1.56]
+initial_evaluation: success - initial guess at point [ 4.07, 1.26]
+initial_evaluation: success - initial guess at point [ 4.07, 0.96]
+initial_evaluation: success - initial guess at point [ 4.07, 0.66]
+initial_evaluation: success - initial guess at point [ 4.07, 0.36]
+initial_evaluation: success - initial guess at point [ 4.07, 0.05]
+initial_evaluation: success - initial guess at point [ 4.07,-0.25]
+initial_evaluation: success - initial guess at point [ 4.07,-0.55]
+initial_evaluation: success - initial guess at point [ 4.07,-0.85]
+initial_evaluation: success - initial guess at point [ 4.07,-1.15]
+initial_evaluation: success - initial guess at point [ 4.07,-1.45]
+initial_evaluation: success - initial guess at point [ 4.07,-1.75]
+initial_evaluation: success - initial guess at point [ 4.07,-2.05]
+initial_evaluation: success - initial guess at point [ 4.07,-2.35]
+initial_evaluation: success - initial guess at point [ 4.07,-2.65]
+initial_evaluation: success - initial guess at point [ 4.07,-2.95]
+initial_evaluation: success - initial guess at point [ 4.07,-3.25]
+initial_evaluation: success - initial guess at point [ 4.07,-3.55]
+initial_evaluation: success - initial guess at point [ 4.07,-3.85]
+initial_evaluation: success - initial guess at point [ 3.77, 1.86]
+initial_evaluation: success - initial guess at point [ 3.77, 1.56]
+initial_evaluation: success - initial guess at point [ 3.77, 1.26]
+initial_evaluation: success - initial guess at point [ 3.77, 0.96]
+initial_evaluation: success - initial guess at point [ 3.77, 0.66]
+initial_evaluation: success - initial guess at point [ 3.77, 0.36]
+initial_evaluation: success - initial guess at point [ 3.77, 0.05]
+initial_evaluation: success - initial guess at point [ 3.77,-0.25]
+initial_evaluation: success - initial guess at point [ 3.77,-0.55]
+initial_evaluation: success - initial guess at point [ 3.77,-0.85]
+initial_evaluation: success - initial guess at point [ 3.77,-1.15]
+initial_evaluation: success - initial guess at point [ 3.77,-1.45]
+initial_evaluation: success - initial guess at point [ 3.77,-1.75]
+initial_evaluation: success - initial guess at point [ 3.77,-2.05]
+initial_evaluation: success - initial guess at point [ 3.77,-2.35]
+initial_evaluation: success - initial guess at point [ 3.77,-2.65]
+initial_evaluation: success - initial guess at point [ 3.77,-2.95]
+initial_evaluation: success - initial guess at point [ 3.77,-3.25]
+initial_evaluation: success - initial guess at point [ 3.77,-3.55]
+initial_evaluation: success - initial guess at point [ 3.77,-3.85]
+initial_evaluation: success - initial guess at point [ 3.46, 1.86]
+initial_evaluation: success - initial guess at point [ 3.46, 1.56]
+initial_evaluation: success - initial guess at point [ 3.46, 1.26]
+initial_evaluation: success - initial guess at point [ 3.46, 0.96]
+initial_evaluation: success - initial guess at point [ 3.46, 0.66]
+initial_evaluation: success - initial guess at point [ 3.46, 0.36]
+initial_evaluation: success - initial guess at point [ 3.46, 0.05]
+initial_evaluation: success - initial guess at point [ 3.46,-0.25]
+initial_evaluation: success - initial guess at point [ 3.46,-0.55]
+initial_evaluation: success - initial guess at point [ 3.46,-0.85]
+initial_evaluation: success - initial guess at point [ 3.46,-1.15]
+initial_evaluation: success - initial guess at point [ 3.46,-1.45]
+initial_evaluation: success - initial guess at point [ 3.46,-1.75]
+initial_evaluation: success - initial guess at point [ 3.46,-2.05]
+initial_evaluation: success - initial guess at point [ 3.46,-2.35]
+initial_evaluation: success - initial guess at point [ 3.46,-2.65]
+initial_evaluation: success - initial guess at point [ 3.46,-2.95]
+initial_evaluation: success - initial guess at point [ 3.46,-3.25]
+initial_evaluation: success - initial guess at point [ 3.46,-3.55]
+initial_evaluation: success - initial guess at point [ 3.46,-3.85]
+initial_evaluation: success - initial guess at point [ 3.16, 1.86]
+initial_evaluation: success - initial guess at point [ 3.16, 1.56]
+initial_evaluation: success - initial guess at point [ 3.16, 1.26]
+initial_evaluation: success - initial guess at point [ 3.16, 0.96]
+initial_evaluation: success - initial guess at point [ 3.16, 0.66]
+initial_evaluation: success - initial guess at point [ 3.16, 0.36]
+initial_evaluation: success - initial guess at point [ 3.16, 0.05]
+initial_evaluation: success - initial guess at point [ 3.16,-0.25]
+initial_evaluation: success - initial guess at point [ 3.16,-0.55]
+initial_evaluation: success - initial guess at point [ 3.16,-0.85]
+initial_evaluation: success - initial guess at point [ 3.16,-1.15]
+initial_evaluation: success - initial guess at point [ 3.16,-1.45]
+initial_evaluation: success - initial guess at point [ 3.16,-1.75]
+initial_evaluation: success - initial guess at point [ 3.16,-2.05]
+initial_evaluation: success - initial guess at point [ 3.16,-2.35]
+initial_evaluation: success - initial guess at point [ 3.16,-2.65]
+initial_evaluation: success - initial guess at point [ 3.16,-2.95]
+initial_evaluation: success - initial guess at point [ 3.16,-3.25]
+initial_evaluation: success - initial guess at point [ 3.16,-3.55]
+initial_evaluation: success - initial guess at point [ 3.16,-3.85]
+initial_evaluation: success - initial guess at point [ 2.85, 1.86]
+initial_evaluation: success - initial guess at point [ 2.85, 1.56]
+initial_evaluation: success - initial guess at point [ 2.85, 1.26]
+initial_evaluation: success - initial guess at point [ 2.85, 0.96]
+initial_evaluation: success - initial guess at point [ 2.85, 0.66]
+initial_evaluation: success - initial guess at point [ 2.85, 0.36]
+initial_evaluation: success - initial guess at point [ 2.85, 0.05]
+initial_evaluation: success - initial guess at point [ 2.85,-0.25]
+initial_evaluation: success - initial guess at point [ 2.85,-0.55]
+initial_evaluation: success - initial guess at point [ 2.85,-0.85]
+initial_evaluation: success - initial guess at point [ 2.85,-1.15]
+initial_evaluation: success - initial guess at point [ 2.85,-1.45]
+initial_evaluation: success - initial guess at point [ 2.85,-1.75]
+initial_evaluation: success - initial guess at point [ 2.85,-2.05]
+initial_evaluation: success - initial guess at point [ 2.85,-2.35]
+initial_evaluation: success - initial guess at point [ 2.85,-2.65]
+initial_evaluation: success - initial guess at point [ 2.85,-2.95]
+initial_evaluation: success - initial guess at point [ 2.85,-3.25]
+initial_evaluation: success - initial guess at point [ 2.85,-3.55]
+initial_evaluation: success - initial guess at point [ 2.85,-3.85]
+initial_evaluation: success - initial guess at point [ 2.55, 1.86]
+initial_evaluation: success - initial guess at point [ 2.55, 1.56]
+initial_evaluation: success - initial guess at point [ 2.55, 1.26]
+initial_evaluation: success - initial guess at point [ 2.55, 0.96]
+initial_evaluation: success - initial guess at point [ 2.55, 0.66]
+initial_evaluation: success - initial guess at point [ 2.55, 0.36]
+initial_evaluation: success - initial guess at point [ 2.55, 0.05]
+initial_evaluation: success - initial guess at point [ 2.55,-0.25]
+initial_evaluation: success - initial guess at point [ 2.55,-0.55]
+initial_evaluation: success - initial guess at point [ 2.55,-0.85]
+initial_evaluation: success - initial guess at point [ 2.55,-1.15]
+initial_evaluation: success - initial guess at point [ 2.55,-1.45]
+initial_evaluation: success - initial guess at point [ 2.55,-1.75]
+initial_evaluation: success - initial guess at point [ 2.55,-2.05]
+initial_evaluation: success - initial guess at point [ 2.55,-2.35]
+initial_evaluation: success - initial guess at point [ 2.55,-2.65]
+initial_evaluation: success - initial guess at point [ 2.55,-2.95]
+initial_evaluation: success - initial guess at point [ 2.55,-3.25]
+initial_evaluation: success - initial guess at point [ 2.55,-3.55]
+initial_evaluation: success - initial guess at point [ 2.55,-3.85]
+initial_evaluation: success - initial guess at point [ 2.24, 1.86]
+initial_evaluation: success - initial guess at point [ 2.24, 1.56]
+initial_evaluation: success - initial guess at point [ 2.24, 1.26]
+initial_evaluation: success - initial guess at point [ 2.24, 0.96]
+initial_evaluation: success - initial guess at point [ 2.24, 0.66]
+initial_evaluation: success - initial guess at point [ 2.24, 0.36]
+initial_evaluation: success - initial guess at point [ 2.24, 0.05]
+initial_evaluation: success - initial guess at point [ 2.24,-0.25]
+initial_evaluation: success - initial guess at point [ 2.24,-0.55]
+initial_evaluation: success - initial guess at point [ 2.24,-0.85]
+initial_evaluation: success - initial guess at point [ 2.24,-1.15]
+initial_evaluation: success - initial guess at point [ 2.24,-1.45]
+initial_evaluation: success - initial guess at point [ 2.24,-1.75]
+initial_evaluation: success - initial guess at point [ 2.24,-2.05]
+initial_evaluation: success - initial guess at point [ 2.24,-2.35]
+initial_evaluation: success - initial guess at point [ 2.24,-2.65]
+initial_evaluation: success - initial guess at point [ 2.24,-2.95]
+initial_evaluation: success - initial guess at point [ 2.24,-3.25]
+initial_evaluation: success - initial guess at point [ 2.24,-3.55]
+initial_evaluation: success - initial guess at point [ 2.24,-3.85]
+initial_evaluation: success - initial guess at point [ 1.94, 1.86]
+initial_evaluation: success - initial guess at point [ 1.94, 1.56]
+initial_evaluation: success - initial guess at point [ 1.94, 1.26]
+initial_evaluation: success - initial guess at point [ 1.94, 0.96]
+initial_evaluation: success - initial guess at point [ 1.94, 0.66]
+initial_evaluation: success - initial guess at point [ 1.94, 0.36]
+initial_evaluation: success - initial guess at point [ 1.94, 0.05]
+initial_evaluation: success - initial guess at point [ 1.94,-0.25]
+initial_evaluation: success - initial guess at point [ 1.94,-0.55]
+initial_evaluation: success - initial guess at point [ 1.94,-0.85]
+initial_evaluation: success - initial guess at point [ 1.94,-1.15]
+initial_evaluation: success - initial guess at point [ 1.94,-1.45]
+initial_evaluation: success - initial guess at point [ 1.94,-1.75]
+initial_evaluation: success - initial guess at point [ 1.94,-2.05]
+initial_evaluation: success - initial guess at point [ 1.94,-2.35]
+initial_evaluation: success - initial guess at point [ 1.94,-2.65]
+initial_evaluation: success - initial guess at point [ 1.94,-2.95]
+initial_evaluation: success - initial guess at point [ 1.94,-3.25]
+initial_evaluation: success - initial guess at point [ 1.94,-3.55]
+initial_evaluation: success - initial guess at point [ 1.94,-3.85]
+initial_evaluation: success - initial guess at point [ 1.63, 1.86]
+initial_evaluation: success - initial guess at point [ 1.63, 1.56]
+initial_evaluation: success - initial guess at point [ 1.63, 1.26]
+initial_evaluation: success - initial guess at point [ 1.63, 0.96]
+initial_evaluation: success - initial guess at point [ 1.63, 0.66]
+initial_evaluation: success - initial guess at point [ 1.63, 0.36]
+initial_evaluation: success - initial guess at point [ 1.63, 0.05]
+initial_evaluation: success - initial guess at point [ 1.63,-0.25]
+initial_evaluation: success - initial guess at point [ 1.63,-0.55]
+initial_evaluation: success - initial guess at point [ 1.63,-0.85]
+initial_evaluation: success - initial guess at point [ 1.63,-1.15]
+initial_evaluation: success - initial guess at point [ 1.63,-1.45]
+initial_evaluation: success - initial guess at point [ 1.63,-1.75]
+initial_evaluation: success - initial guess at point [ 1.63,-2.05]
+initial_evaluation: success - initial guess at point [ 1.63,-2.35]
+initial_evaluation: success - initial guess at point [ 1.63,-2.65]
+initial_evaluation: success - initial guess at point [ 1.63,-2.95]
+initial_evaluation: success - initial guess at point [ 1.63,-3.25]
+initial_evaluation: success - initial guess at point [ 1.63,-3.55]
+initial_evaluation: success - initial guess at point [ 1.63,-3.85]
+initial_evaluation: success - initial guess at point [ 1.33, 1.86]
+initial_evaluation: success - initial guess at point [ 1.33, 1.56]
+initial_evaluation: success - initial guess at point [ 1.33, 1.26]
+initial_evaluation: success - initial guess at point [ 1.33, 0.96]
+initial_evaluation: success - initial guess at point [ 1.33, 0.66]
+initial_evaluation: success - initial guess at point [ 1.33, 0.36]
+initial_evaluation: success - initial guess at point [ 1.33, 0.05]
+initial_evaluation: success - initial guess at point [ 1.33,-0.25]
+initial_evaluation: success - initial guess at point [ 1.33,-0.55]
+initial_evaluation: success - initial guess at point [ 1.33,-0.85]
+initial_evaluation: success - initial guess at point [ 1.33,-1.15]
+initial_evaluation: success - initial guess at point [ 1.33,-1.45]
+initial_evaluation: success - initial guess at point [ 1.33,-1.75]
+initial_evaluation: success - initial guess at point [ 1.33,-2.05]
+initial_evaluation: success - initial guess at point [ 1.33,-2.35]
+initial_evaluation: success - initial guess at point [ 1.33,-2.65]
+initial_evaluation: success - initial guess at point [ 1.33,-2.95]
+initial_evaluation: success - initial guess at point [ 1.33,-3.25]
+initial_evaluation: success - initial guess at point [ 1.33,-3.55]
+initial_evaluation: success - initial guess at point [ 1.33,-3.85]
+initial_evaluation: success - initial guess at point [ 1.02, 1.86]
+initial_evaluation: success - initial guess at point [ 1.02, 1.56]
+initial_evaluation: success - initial guess at point [ 1.02, 1.26]
+initial_evaluation: success - initial guess at point [ 1.02, 0.96]
+initial_evaluation: success - initial guess at point [ 1.02, 0.66]
+initial_evaluation: success - initial guess at point [ 1.02, 0.36]
+initial_evaluation: success - initial guess at point [ 1.02, 0.05]
+initial_evaluation: success - initial guess at point [ 1.02,-0.25]
+initial_evaluation: success - initial guess at point [ 1.02,-0.55]
+initial_evaluation: success - initial guess at point [ 1.02,-0.85]
+initial_evaluation: success - initial guess at point [ 1.02,-1.15]
+initial_evaluation: success - initial guess at point [ 1.02,-1.45]
+initial_evaluation: success - initial guess at point [ 1.02,-1.75]
+initial_evaluation: success - initial guess at point [ 1.02,-2.05]
+initial_evaluation: success - initial guess at point [ 1.02,-2.35]
+initial_evaluation: success - initial guess at point [ 1.02,-2.65]
+initial_evaluation: success - initial guess at point [ 1.02,-2.95]
+initial_evaluation: success - initial guess at point [ 1.02,-3.25]
+initial_evaluation: success - initial guess at point [ 1.02,-3.55]
+initial_evaluation: success - initial guess at point [ 1.02,-3.85]
+initial_evaluation: success - initial guess at point [ 0.72, 1.86]
+initial_evaluation: success - initial guess at point [ 0.72, 1.56]
+initial_evaluation: success - initial guess at point [ 0.72, 1.26]
+initial_evaluation: success - initial guess at point [ 0.72, 0.96]
+initial_evaluation: success - initial guess at point [ 0.72, 0.66]
+initial_evaluation: success - initial guess at point [ 0.72, 0.36]
+initial_evaluation: success - initial guess at point [ 0.72, 0.05]
+initial_evaluation: success - initial guess at point [ 0.72,-0.25]
+initial_evaluation: success - initial guess at point [ 0.72,-0.55]
+initial_evaluation: success - initial guess at point [ 0.72,-0.85]
+initial_evaluation: success - initial guess at point [ 0.72,-1.15]
+initial_evaluation: success - initial guess at point [ 0.72,-1.45]
+initial_evaluation: success - initial guess at point [ 0.72,-1.75]
+initial_evaluation: success - initial guess at point [ 0.72,-2.05]
+initial_evaluation: success - initial guess at point [ 0.72,-2.35]
+initial_evaluation: success - initial guess at point [ 0.72,-2.65]
+initial_evaluation: success - initial guess at point [ 0.72,-2.95]
+initial_evaluation: success - initial guess at point [ 0.72,-3.25]
+initial_evaluation: success - initial guess at point [ 0.72,-3.55]
+initial_evaluation: success - initial guess at point [ 0.72,-3.85]
+initial_evaluation: success - initial guess at point [ 0.42, 1.86]
+initial_evaluation: success - initial guess at point [ 0.42, 1.56]
+initial_evaluation: success - initial guess at point [ 0.42, 1.26]
+initial_evaluation: success - initial guess at point [ 0.42, 0.96]
+initial_evaluation: success - initial guess at point [ 0.42, 0.66]
+initial_evaluation: success - initial guess at point [ 0.42, 0.36]
+initial_evaluation: success - initial guess at point [ 0.42, 0.05]
+initial_evaluation: success - initial guess at point [ 0.42,-0.25]
+initial_evaluation: success - initial guess at point [ 0.42,-0.55]
+initial_evaluation: success - initial guess at point [ 0.42,-0.85]
+initial_evaluation: success - initial guess at point [ 0.42,-1.15]
+initial_evaluation: success - initial guess at point [ 0.42,-1.45]
+initial_evaluation: success - initial guess at point [ 0.42,-1.75]
+initial_evaluation: success - initial guess at point [ 0.42,-2.05]
+initial_evaluation: success - initial guess at point [ 0.42,-2.35]
+initial_evaluation: success - initial guess at point [ 0.42,-2.65]
+initial_evaluation: success - initial guess at point [ 0.42,-2.95]
+initial_evaluation: success - initial guess at point [ 0.42,-3.25]
+initial_evaluation: success - initial guess at point [ 0.42,-3.55]
+initial_evaluation: success - initial guess at point [ 0.42,-3.85]
+initial_evaluation: success - initial guess at point [ 0.11, 1.86]
+initial_evaluation: success - initial guess at point [ 0.11, 1.56]
+initial_evaluation: success - initial guess at point [ 0.11, 1.26]
+initial_evaluation: success - initial guess at point [ 0.11, 0.96]
+initial_evaluation: success - initial guess at point [ 0.11, 0.66]
+initial_evaluation: success - initial guess at point [ 0.11, 0.36]
+initial_evaluation: success - initial guess at point [ 0.11, 0.05]
+initial_evaluation: success - initial guess at point [ 0.11,-0.25]
+initial_evaluation: success - initial guess at point [ 0.11,-0.55]
+initial_evaluation: success - initial guess at point [ 0.11,-0.85]
+initial_evaluation: success - initial guess at point [ 0.11,-1.15]
+initial_evaluation: success - initial guess at point [ 0.11,-1.45]
+initial_evaluation: success - initial guess at point [ 0.11,-1.75]
+initial_evaluation: success - initial guess at point [ 0.11,-2.05]
+initial_evaluation: success - initial guess at point [ 0.11,-2.35]
+initial_evaluation: success - initial guess at point [ 0.11,-2.65]
+initial_evaluation: success - initial guess at point [ 0.11,-2.95]
+initial_evaluation: success - initial guess at point [ 0.11,-3.25]
+initial_evaluation: success - initial guess at point [ 0.11,-3.55]
+initial_evaluation: success - initial guess at point [ 0.11,-3.85]
+initial_evaluation: success - initial guess at point [-0.19, 1.86]
+initial_evaluation: success - initial guess at point [-0.19, 1.56]
+initial_evaluation: success - initial guess at point [-0.19, 1.26]
+initial_evaluation: success - initial guess at point [-0.19, 0.96]
+initial_evaluation: success - initial guess at point [-0.19, 0.66]
+initial_evaluation: success - initial guess at point [-0.19, 0.36]
+initial_evaluation: success - initial guess at point [-0.19, 0.05]
+initial_evaluation: success - initial guess at point [-0.19,-0.25]
+initial_evaluation: success - initial guess at point [-0.19,-0.55]
+initial_evaluation: success - initial guess at point [-0.19,-0.85]
+initial_evaluation: success - initial guess at point [-0.19,-1.15]
+initial_evaluation: success - initial guess at point [-0.19,-1.45]
+initial_evaluation: success - initial guess at point [-0.19,-1.75]
+initial_evaluation: success - initial guess at point [-0.19,-2.05]
+initial_evaluation: success - initial guess at point [-0.19,-2.35]
+initial_evaluation: success - initial guess at point [-0.19,-2.65]
+initial_evaluation: success - initial guess at point [-0.19,-2.95]
+initial_evaluation: success - initial guess at point [-0.19,-3.25]
+initial_evaluation: success - initial guess at point [-0.19,-3.55]
+initial_evaluation: success - initial guess at point [-0.19,-3.85]
+initial_evaluation: success - initial guess at point [-0.50, 1.86]
+initial_evaluation: success - initial guess at point [-0.50, 1.56]
+initial_evaluation: success - initial guess at point [-0.50, 1.26]
+initial_evaluation: success - initial guess at point [-0.50, 0.96]
+initial_evaluation: success - initial guess at point [-0.50, 0.66]
+initial_evaluation: success - initial guess at point [-0.50, 0.36]
+initial_evaluation: success - initial guess at point [-0.50, 0.05]
+initial_evaluation: success - initial guess at point [-0.50,-0.25]
+initial_evaluation: success - initial guess at point [-0.50,-0.55]
+initial_evaluation: success - initial guess at point [-0.50,-0.85]
+initial_evaluation: success - initial guess at point [-0.50,-1.15]
+initial_evaluation: success - initial guess at point [-0.50,-1.45]
+initial_evaluation: success - initial guess at point [-0.50,-1.75]
+initial_evaluation: success - initial guess at point [-0.50,-2.05]
+initial_evaluation: success - initial guess at point [-0.50,-2.35]
+initial_evaluation: success - initial guess at point [-0.50,-2.65]
+initial_evaluation: success - initial guess at point [-0.50,-2.95]
+initial_evaluation: success - initial guess at point [-0.50,-3.25]
+initial_evaluation: success - initial guess at point [-0.50,-3.55]
+initial_evaluation: success - initial guess at point [-0.50,-3.85]
+mapper_iteration_0: status - 0 points do not have valid solution.
+header_evaluation: fail - could not save adsorbate_coefficient_matrix = array([[ 0.20433,  0.09948, -2.70466],
+       [ 0.     ,  0.2082 , -0.36153],
+       [ 0.09169,  0.10055, -0.38098],
+       [ 0.11252,  0.     ,  0.74922],
+       [ 0.25342,  0.02256, -0.56459],
+       [ 1.     ,  0.     ,  0.     ],
+       [ 0.     ,  1.     ,  0.     ]])
+
+
+header_evaluation: fail - could not save coefficient_matrix = array([[ 0.20433   ,  0.09948   , -2.70466   ],
+       [ 0.        ,  0.2082    , -0.36153   ],
+       [ 0.09169   ,  0.10055   , -0.38098   ],
+       [ 0.11252   ,  0.        ,  0.74922   ],
+       [ 0.25342   ,  0.02256   , -0.56459   ],
+       [ 1.        ,  0.        ,  0.        ],
+       [ 0.        ,  1.        ,  0.        ],
+       [ 0.1360011 ,  0.02645817,  0.84815361],
+       [ 0.21275109,  0.12200029, -0.492282  ]])
+
+
+header_evaluation: fail - could not save kBT = mpf('0.028708643150456998040645441960805328562855720520019531249999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998')
+
+
+header_evaluation: fail - could not save tolerance = mpf('1.0000000000000000199918998026028836196477607885341594201826030059365956992555434676176762886132929895827460748109118507985282705397496540222684360419612636083562831412787179427249289424690806658916305930004345786023014502507945e-100')
+
+
+header_evaluation: fail - could not save total_coefficient_dict = {'C6H12OHaOHb_s': array([ 0.20433,  0.09948, -2.70466]), 'C6H12_s': array([ 0.     ,  0.2082 , -0.36153]), 'H2O_s': array([ 0.09169,  0.10055, -0.38098]), 'HaOHb_s': array([0.11252, 0.     , 0.74922]), 'HaOOH_s': array([ 0.25342,  0.02256, -0.56459]), 'Ha_s': array([1., 0., 0.]), 'OH_s': array([0., 1., 0.]), 'HaO-Hb_s': array([0.09076, 0.     , 0.9301 ]), 'HaOOH-C6H12_s': array([ 0.33344,  0.27111, -0.64466])}
+
+
+header_evaluation: fail - could not save transition_state_coefficient_matrix = array([[ 0.1360011 ,  0.02645817,  0.84815361],
+       [ 0.21275109,  0.12200029, -0.492282  ]])
+
+
+header_evaluation: fail - could not save transition_state_scaling_matrix = array([[0.        , 0.        , 0.        , 0.97354183, 0.        ,
+        0.02645817, 0.02645817, 0.1187566 ],
+       [0.82845605, 0.17154395, 0.        , 0.        , 0.17154395,
+        0.        , 0.        , 1.90728022]])
+
+"""总耗时: 204.33 秒
+  模型加载: 0.00 秒
+  描述符范围: 189.45 秒
+  第1次运行(run): 8.44 秒
+  第2次运行(run): 2.49 秒
+  DRC map构建: 1.98 秒
+  生产速率与覆盖率图: 1.94 秒
+  DRC分析: 0.01 秒
+  数据导出: 0.02 秒
+总耗时: 487.82 秒
+  模型加载: 0.00 秒
+  描述符范围: 1.64 秒
+  完整描述符网格求解: 476.73 秒
+  DRC 网格求解: 1.75 秒
+  生产速率与覆盖率图: 7.00 秒
+  DRC分析: 0.68 秒
+  数据导出: 0.02 秒

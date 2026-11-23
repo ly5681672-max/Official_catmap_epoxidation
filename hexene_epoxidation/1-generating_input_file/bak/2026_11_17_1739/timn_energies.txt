@@ -1,0 +1,14 @@
+surface_name	site_name	species_name	formation_energy	frequencies	reference
+None	gas	C6H12	0.0	[]	Input File Tutorial.
+None	gas	C6H12O	-2.089	[]	Input File Tutorial.
+None	gas	H2O	0.0	[]	Input File Tutorial.
+None	gas	H2O2	0.0	[]	Input File Tutorial.
+timn	111	C6H12	-0.119	[]	Input File Tutorial.
+timn	111	C6H12O	-2.275	[]	Input File Tutorial.
+timn	111	H2O	-0.05	[]	Input File Tutorial.
+timn	111	Ha	1.826	[]	Input File Tutorial.
+timn	111	HaO-Hb	1.599	[]	Input File Tutorial.
+timn	111	HaOHb	1.41	[]	Input File Tutorial.
+timn	111	HaOOH	-0.226	[]	Input File Tutorial.
+timn	111	HaOOH-C6H12	0.176	[]	Input File Tutorial.
+timn	111	OH	-0.588	[]	Input File Tutorial.
